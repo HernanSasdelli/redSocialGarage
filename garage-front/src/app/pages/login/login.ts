@@ -5,10 +5,11 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { contrasenaSegura } from '../../validadores/usuario.validators';
 
 import { Auth } from '../../servicios/auth';
+import { Alerta } from '../../directivas/alerta';
 
 
 @Component({
-  imports: [RouterLink,ReactiveFormsModule],
+  imports: [RouterLink,ReactiveFormsModule, Alerta],
   selector: 'app-login',
   styleUrl: './login.css',
   templateUrl: './login.html',

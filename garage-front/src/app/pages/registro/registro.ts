@@ -8,12 +8,12 @@ import { contrasenaSegura, contrasenaCoinciden } from '../../validadores/usuario
 import { Auth } from '../../servicios/auth';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Modal } from '../../componentes/modal/modal';
-
+import { Alerta } from '../../directivas/alerta';
 //FUnciones
 
 
 @Component({
-  imports: [ReactiveFormsModule,RouterLink, Modal],
+  imports: [ReactiveFormsModule,RouterLink, Modal, Alerta],
   selector: 'app-registro',
   styleUrl: './registro.css',
   templateUrl: './registro.html',
