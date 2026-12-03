@@ -4,11 +4,13 @@ import { FormControl, FormGroup, Validators} from '@angular/forms';
 
 import { contrasenaSegura, contrasenaCoinciden } from '../../validadores/usuario.validators';
 import { Alerta } from '../../directivas/alerta';
+
+import { RestantesPipe } from '../../pipes/restantes-pipe';
 //FUnciones
 
 
 @Component({
-  imports: [ReactiveFormsModule, Alerta],
+  imports: [ReactiveFormsModule, Alerta, RestantesPipe],
   selector: 'app-form-usuario',
   styleUrl: './form-usuario.css',
   templateUrl: './form-usuario.html',
@@ -72,7 +74,9 @@ export class FormUsuario {
       this.mensajeError.set('');
 
       if(this.formRegistro.invalid){
+        
         this.formRegistro.markAllAsTouched();
+        this.mensajeError.set('Hay datos incompletos o mal cargados');
         return;
       }
 

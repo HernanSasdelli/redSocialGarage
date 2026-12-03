@@ -143,12 +143,17 @@ export class PublicacionesService {
   }
 
   //dar de baja la publicacion.
-  async borrar(id: string, usuario: string) {
+  async borrar(id: string, usuario: string, tipo: string) {
     const publicacion = await this.buscarActiva(id);
-    if (publicacion.autor.toString() !== usuario) {
+    if (publicacion.autor.toString() !== usuario && tipo !== 'admin') { //o soy el usuario que lo publico o soy el dueño de la pelota
       throw new ForbiddenException('No podés borrar una publicación de otro usuario');
     }
     await this.publicacionModel.findByIdAndUpdate(id, {activo:false});
+    await this.borrarComentarios(id);
     return {mensaje:'Publicación borrada'};
+  }
+
+  async borrarComentarios(idPublicacion: string) {
+    await this.comentarioModel.updateMany({publicacion:idPublicacion}, {activo:false});
   }
 }

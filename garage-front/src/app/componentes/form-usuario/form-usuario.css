@@ -19,3 +19,13 @@ form {
 .tipos input {
   width: auto;
 }
+
+.contador {
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+  text-align: right;
+}
+
+.contador.poco {
+  color: #d32f2f;
+}

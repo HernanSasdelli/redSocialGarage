@@ -1,4 +1,4 @@
-    <form [formGroup]="formRegistro" (ngSubmit)="registrarme()">
+    <form [formGroup]="formRegistro" (ngSubmit)="registrarme()" (input)="mensajeError.set('')">
 
         <div class="fila">
             <label>
@@ -11,16 +11,28 @@
                 <input type="text" formControlName="apellido" />
             </label>
         </div>
+        @if ((formRegistro.controls.nombre.invalid && formRegistro.controls.nombre.touched) || (formRegistro.controls.apellido.invalid && formRegistro.controls.apellido.touched)) {
+            <small class="error">Nombre y apellido son obligatorios</small>
+        }
 
         <label>
             Correo
             <input type="email" formControlName="correo" />
         </label>
+        @if (formRegistro.controls.correo.hasError('required') && formRegistro.controls.correo.touched) {
+        <small class="error">El correo es obligatorio</small>
+        }
+        @if (formRegistro.controls.correo.hasError('email') && formRegistro.controls.correo.touched) {
+        <small class="error">El correo no es válido</small>
+        }
 
         <label>
             Nombre de usuario
             <input type="text" formControlName="usuario" />
         </label>
+        @if (formRegistro.controls.usuario.invalid && formRegistro.controls.usuario.touched) {
+        <small class="error">El usuario es obligatorio</small>
+        }
 
         <label>
             Contraseña
@@ -62,11 +74,17 @@
                 }
             </select>
         </div>
-
+        @if ((formRegistro.controls.dia.invalid || formRegistro.controls.mes.invalid || formRegistro.controls.anio.invalid) && formRegistro.controls.anio.touched) {
+        <small class="error">Elegí día, mes y año</small>
+        }
         <label>
             Descripción breve
             <textarea formControlName="descripcion" rows="3"></textarea>
         </label>
+        <span class="contador" [class.poco]="(formRegistro.controls.descripcion.value | restantes:140) < 20">{{ formRegistro.controls.descripcion.value | restantes:140 }} caracteres</span>
+        @if (formRegistro.controls.descripcion.invalid && formRegistro.controls.descripcion.touched) {
+        <small class="error">La descripción es obligatoria</small>
+        }
 
         <label class="foto">
             <img [src]="vistaPrevia" alt="Foto de perfil" />
@@ -82,10 +100,6 @@
         }
 
         <button type="submit">{{ textoBoton() }}</button>
-
-        @if (formRegistro.invalid && formRegistro.touched) {
-        <small class="error">Revisá los campos</small>
-        }
 
         @if (mensajeError() !== '') {
               <small appAlerta>{{mensajeError()}}</small>

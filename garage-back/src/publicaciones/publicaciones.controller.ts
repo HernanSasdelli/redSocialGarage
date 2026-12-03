@@ -70,6 +70,7 @@ export class PublicacionesController {
   @Delete(':id/')
   borrar(@Param('id') id: string,@Req() pedido:any) {
     const usuario = pedido.user.sub;
-    return this.publicacionesService.borrar(id, usuario);
+    const tipo = pedido.user.tipo;
+    return this.publicacionesService.borrar(id, usuario, tipo);
   }
 }

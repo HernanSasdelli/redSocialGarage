@@ -2,8 +2,9 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { UsuariosService } from '../../servicios/usuarios';
 import { Auth } from '../../servicios/auth';
-import { Usuario } from '../../modelos/usuario';
+
 import { FotoPerfilPipe } from '../../pipes/foto-perfil-pipe';
+import { Usuario } from '../../modelos/usuario';
 
 @Component({
   imports: [RouterLink, FotoPerfilPipe],
