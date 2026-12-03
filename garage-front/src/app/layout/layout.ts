@@ -21,6 +21,11 @@ export class Layout {
   avisoSesion = signal(false);//muestra el modal 
   relojAviso: any;//el aviso 5 minutos antes de vencer
   relojVencer: any;//la salida cuando vence
+  preguntarCierre = signal(false);
+
+
+
+
   //Metodos
  
   ngOnInit() {
@@ -72,6 +77,19 @@ export class Layout {
   ngOnDestroy() {
     clearTimeout(this.relojAviso);
     clearTimeout(this.relojVencer);
+  }
+
+  btnCerrarSesion() {
+    this.preguntarCierre.set(true);
+  }
+
+  confirmarCierre() {
+    this.preguntarCierre.set(false);
+    this.salir();
+  }
+
+  cancelarCierre() {
+    this.preguntarCierre.set(false);
   }
 
 
