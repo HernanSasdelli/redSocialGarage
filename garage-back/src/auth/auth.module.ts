@@ -13,7 +13,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
     JwtModule.register({
       global:true,
       secret:process.env.JWT_SECRET!,
-      signOptions: { expiresIn: '1d' }})
+      signOptions: { expiresIn: '30s' }})
   ],
   controllers: [AuthController],
   providers: [AuthService],
