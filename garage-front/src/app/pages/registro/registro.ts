@@ -20,6 +20,7 @@ export class Registro {
   //propiedades
   mensajeError = signal('');
   registrado = signal(false);
+  escribio = signal(false);
 
     //CONSTRUCTOR
     constructor(private router: Router, private auth: Auth){
@@ -51,6 +52,17 @@ export class Registro {
     }
     irAlLogin() {
       this.router.navigate(['/login']);
+      
+    }
+
+
+    alEscribir() {
+      this.mensajeError.set('');
+      this.escribio.set(true);
+    }
+
+    hayCambios() {
+      return this.escribio() && !this.registrado();
     }
 
   }

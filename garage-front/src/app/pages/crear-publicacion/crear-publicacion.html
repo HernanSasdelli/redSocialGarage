@@ -41,4 +41,15 @@
   @if (mensajeError() !== '') {
   <small class="error">{{mensajeError()}}</small>
 }
+@if (avisoSalir()) {
+<app-modal
+    titulo="¿Seguro que desea salir?"
+    texto="Tenés datos sin guardar."
+    textoBoton="Salir"
+    textoCancelar="Quedarme"
+    (aceptar)="salirSinGuardar()"
+    (cancelar)="quedarme()" />
+}
 </form>
+
+

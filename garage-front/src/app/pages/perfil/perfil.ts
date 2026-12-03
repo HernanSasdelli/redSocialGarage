@@ -136,4 +136,9 @@ export class Perfil {
     this.editando.set(false);
   }
 
+
+  
+  hayCambios() {
+    return this.editando() && this.formPerfil.dirty;
+  }
 }

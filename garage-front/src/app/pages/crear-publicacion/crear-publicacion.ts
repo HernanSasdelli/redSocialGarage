@@ -5,9 +5,12 @@ import { Auth } from '../../servicios/auth';
 import { PublicacionesService } from '../../servicios/publicaciones';
 import { HttpErrorResponse } from '@angular/common/http';
 import { RestantesPipe } from '../../pipes/restantes-pipe';
+import { Modal } from '../../componentes/modal/modal';
+
+
 
 @Component({
-  imports: [ReactiveFormsModule, RestantesPipe],
+  imports: [ReactiveFormsModule, RestantesPipe, Modal],
   selector: 'app-crear-publicacion',
   styleUrl: './crear-publicacion.css',
   templateUrl: './crear-publicacion.html',
@@ -25,6 +28,10 @@ export class CrearPublicacion {
   mensajeError = signal('');
   enviando = signal(false); //para que no se duplique la publicacion si se hace click 
                             //varias veces en el boton publicar
+
+  avisoSalir = signal(false);
+  salidaConfirmada = false;
+  destino = '';
 
   //Constructor
   constructor(private router: Router, private auth: Auth, private publicacionesService: PublicacionesService) {}
@@ -100,6 +107,27 @@ export class CrearPublicacion {
     return 400 - texto.length;
   }
 
+   hayCambios() {
+    return this.formPublicacion.dirty && !this.enviando();
+  }
+    puedeSalir(destino: string) {
+    if (this.salidaConfirmada || !this.formPublicacion.dirty) {
+      return true;
+    }
+    this.destino = destino;
+    this.avisoSalir.set(true);
+    return false;
+  }
+
+  salirSinGuardar() {
+    this.salidaConfirmada = true;
+    this.avisoSalir.set(false);
+    this.router.navigateByUrl(this.destino);
+  }
+
+  quedarme() {
+    this.avisoSalir.set(false);
+  }
 
 
 }

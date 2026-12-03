@@ -16,21 +16,23 @@ import { adminGuard } from './guards/admin-guard';
 
 import { NuevoUsuario } from './pages/nuevo-usuario/nuevo-usuario';
 
+import { salidaGuard } from './guards/salida-guard';
+
 export const routes: Routes = [
      { path:'', component: Cargando},
      { path:'login', component: Login},
-     { path:'registro', component: Registro},
+     { path:'registro', component: Registro, canDeactivate: [salidaGuard]},
      { path: 'garage', component: Layout,
           canActivate: [authGuard],
           children: [
                { path: 'publicacion/:id', component: VerPublicacion },
-               { path: 'perfil', component: Perfil },
-               { path: 'publicar', component: CrearPublicacion },
+               { path: 'perfil', component: Perfil, canDeactivate: [salidaGuard] },
+               { path: 'publicar', component: CrearPublicacion, canDeactivate: [salidaGuard] },
                { path: 'publicaciones', component: Publicaciones},
                { path: 'notificaciones', component: NoEncontrada },
                { path: 'actividad', component: NoEncontrada },
                { path: 'usuarios', component: Usuarios, canActivate: [adminGuard] },
-               { path: 'usuarios/nuevo', component: NuevoUsuario, canActivate: [adminGuard] }
+               { path: 'usuarios/nuevo', component: NuevoUsuario, canActivate: [adminGuard], canDeactivate: [salidaGuard] }
                
           ],
      },

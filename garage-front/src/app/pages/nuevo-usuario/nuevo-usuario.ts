@@ -17,11 +17,14 @@ export class NuevoUsuario {
   private router = inject(Router);
 
   mensajeError = signal('');
+  escribio = signal(false);
+  creado = signal(false);
 
   recibirDatos(datos: FormData) {
     this.mensajeError.set('');
     this.usuariosService.crearUsuario(datos).subscribe({
-      next: () => this.router.navigate(['/garage/usuarios']),
+      //next: () => this.router.navigate(['/garage/usuarios']),
+      next: () => this.usuarioCreado(),
       error: (error) => this.mostrarError(error)
     });
   }
@@ -35,4 +38,19 @@ export class NuevoUsuario {
       this.mensajeError.set('No se pudo crear el usuario');
     }
   }
+
+  usuarioCreado() {
+    this.creado.set(true);
+    this.router.navigate(['/garage/usuarios']);
+  }
+
+  alEscribir() {
+    this.mensajeError.set('');
+    this.escribio.set(true);
+  }
+
+  hayCambios() {
+    return this.escribio() && !this.creado();
+  }
+  
 }
