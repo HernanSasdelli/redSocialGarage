@@ -10,6 +10,10 @@ export class UsuariosService {
 
   private http = inject(HttpClient);
 
+  traerUsuarios() {
+    return this.http.get<Usuario[]>(environment.apiUrl + '/usuarios');
+  }
+
   traerUsuario(id: string) {
     return this.http.get<Usuario>(environment.apiUrl + '/usuarios/' + id);
   }
