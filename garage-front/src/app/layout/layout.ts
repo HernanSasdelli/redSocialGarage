@@ -60,6 +60,14 @@ export class Layout {
   cancelarAviso() {
     this.avisoSesion.set(false);
   }
+
+  numeroPiloto() {
+    const usuario = this.auth.usuarioActual();
+    if (usuario && usuario.numero !== undefined) {
+      return usuario.numero;
+    }
+    return 9;
+  }
  //si me salgo del lagout qye es el contenedor de todo reincia relojes
   ngOnDestroy() {
     clearTimeout(this.relojAviso);

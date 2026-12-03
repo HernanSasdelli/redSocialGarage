@@ -10,7 +10,8 @@ import { FileInterceptor } from '@nestjs/platform-express';
 import { memoryStorage } from 'multer';
 import { ArchivosService } from '../archivos/archivos.service';
 import { Req } from '@nestjs/common';
-
+import { Put } from '@nestjs/common';
+import { ActualizarPerfilDto } from './dto/actualizar-perfil.dto';
 
 
 @Controller('usuarios')
@@ -58,6 +59,16 @@ export class UsuariosController {
   habilitarUsuario(@Param('id') id: string) {
     return this.usuariosService.habilitarUsuario(id);
   }
-
+  
+  @UseGuards(AuthGuard)
+  @Put('perfil')
+  @UseInterceptors(FileInterceptor('foto', {storage:memoryStorage(), limits:{fileSize:4 * 1024 * 1024}}))
+  async actualizarPerfil(@Body() actualizarPerfilDto: ActualizarPerfilDto, @UploadedFile() foto: Express.Multer.File, @Req() pedido: any) {
+    const id = pedido.user.sub;
+    if (foto) {
+      actualizarPerfilDto.foto = await this.archivosService.subirImagen(foto);
+    }
+    return this.usuariosService.actualizarPerfil(id, actualizarPerfilDto);
+  }
 
 }

@@ -73,6 +73,9 @@ export class Auth {
         const usuario = this.usuarioActual();
         return usuario?.tipo === 'admin';
     }
+    actualizarUsuarioGuardado(usuario: any) {
+        localStorage.setItem('usuario', JSON.stringify(usuario));
+    }
        
     guardarSesion(respuesta: any) {
         localStorage.setItem('usuario',

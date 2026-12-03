@@ -1,17 +1,61 @@
 <section class="perfil">
     <div class= "perfil-foto">
 
-    <img [src]="usuario.foto | fotoPerfil" alt="Foto de perfil" />
+    @if (editando()) {
+    <label class="cambiar-foto">
+        <img [src]="vistaPrevia() | fotoPerfil" alt="Foto de perfil" />
+        <span class="mas">+</span>
+        <input type="file" accept="image/*" (change)="elegirFoto($event)" hidden />
+    </label>
+    } @else {
+    <img [src]="usuario().foto | fotoPerfil" alt="Foto de perfil" />
+    }
 
     </div>
     
+    @if (editando()) {
+    <form class="perfil-datos editar-perfil" [formGroup]="formPerfil" (ngSubmit)="btnGuardarPerfil()" (input)="mensajeError.set('')">
+        <div class="doble">
+            <input type="text" formControlName="nombre" placeholder="Nombre" />
+            <input type="text" formControlName="apellido" placeholder="Apellido" />
+        </div>
+        @if ((formPerfil.controls.nombre.invalid && formPerfil.controls.nombre.touched) || (formPerfil.controls.apellido.invalid && formPerfil.controls.apellido.touched)) {
+        <small class="error">Nombre y apellido son obligatorios</small>
+        }
+        <textarea formControlName="descripcion" rows="2" placeholder="Descripción"></textarea>
+        <span class="contador" [class.poco]="(formPerfil.controls.descripcion.value | restantes:140) < 20">{{ formPerfil.controls.descripcion.value | restantes:140 }} caracteres</span>
+        <label class="numero-piloto">
+            Número
+            <input type="number" formControlName="numero" min="0" max="99" />
+        </label>
+        @if (formPerfil.controls.numero.invalid && formPerfil.controls.numero.touched) {
+        <small class="error">El número va de 0 a 99</small>
+        }
+        <div class="botones">
+            <button type="submit" class="guardar">Guardar</button>
+            <button type="button" class="cancelar" (click)="btnCancelarEdicion()">Cancelar</button>
+        </div>
+        @if (mensajeError() !== '') {
+        <small appAlerta>{{ mensajeError() }}</small>
+        }
+    </form>
+    } @else {
     <div class="perfil-datos">
-        <h1>{{ usuario.nombre }} {{ usuario.apellido }}</h1>
-        <p>{{ usuario.usuario }}</p>
-        <p>{{ usuario.correo }}</p>
-        <p>Nacimiento: {{ usuario.fechaNacimiento | date:'dd/MM/yyyy' }}</p>
-        <p>{{ usuario.descripcion }}</p>
+        <div class="titulo">
+            <h1>{{ usuario().nombre }} {{ usuario().apellido }}</h1>
+            <button class="lapiz" type="button" title="Editar perfil" (click)="btnEditarPerfil()">
+                <svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg>
+            </button>
+        </div>
+        @if (usuario().tipo === 'admin') {
+        <span class="etiqueta">Admin</span>
+        }
+        <p>{{ usuario().usuario }}</p>
+        <p>{{ usuario().correo }}</p>
+        <p>Nacimiento: {{ usuario().fechaNacimiento | date:'dd/MM/yyyy' }}</p>
+        <p>{{ usuario().descripcion }}</p>
     </div>
+    }
   
 </section>
 

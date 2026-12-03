@@ -12,6 +12,7 @@ import { LoginDto } from './dto/login.dto';
 import { NotFoundException } from '@nestjs/common';
 import { Types } from 'mongoose';
 import { ForbiddenException } from '@nestjs/common';
+import { ActualizarPerfilDto } from './dto/actualizar-perfil.dto';
 
 
 @Injectable()
@@ -94,6 +95,12 @@ export class UsuariosService {
     const lista = usuario.registroIngresos;
     lista.push(new Date());
     await this.usuarioModel.findByIdAndUpdate(id, {registroIngresos:lista});
+  }
+
+  async actualizarPerfil(id: string, actualizarPerfilDto: ActualizarPerfilDto) {
+    await this.buscarUsuarioPorId(id);
+    await this.usuarioModel.findByIdAndUpdate(id, actualizarPerfilDto);
+    return await this.findOne(id);
   }
 
 

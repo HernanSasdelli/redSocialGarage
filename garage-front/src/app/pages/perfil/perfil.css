@@ -47,3 +47,136 @@
   font-weight: 700;
   cursor: pointer;
 }
+
+.titulo {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.lapiz {
+  background: none;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.lapiz svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: var(--texto-suave);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lapiz:hover svg {
+  stroke: var(--acento);
+}
+
+.etiqueta {
+  display: inline-block;
+  background: var(--acento);
+  color: var(--acento-texto);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+.cambiar-foto {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+.cambiar-foto .mas {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--acento);
+  color: var(--acento-texto);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 22px;
+}
+
+.editar-perfil {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.editar-perfil input,
+.editar-perfil textarea {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--texto-suave);
+  border-radius: 6px;
+  font: inherit;
+  box-sizing: border-box;
+}
+
+.editar-perfil textarea {
+  resize: none;
+}
+
+.doble {
+  display: flex;
+  gap: 8px;
+}
+
+.numero-piloto {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.numero-piloto input {
+  width: 80px;
+}
+
+.contador {
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+  text-align: right;
+}
+
+.contador.poco {
+  color: #d32f2f;
+}
+
+.error {
+  color: #d32f2f;
+}
+
+.botones {
+  display: flex;
+  gap: 8px;
+}
+
+.botones button {
+  border: none;
+  border-radius: 20px;
+  padding: 8px 18px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.guardar {
+  background: var(--acento);
+  color: var(--acento-texto);
+}
+
+.cancelar {
+  background: none;
+  border: 2px solid var(--acento) !important;
+  color: var(--acento);
+}

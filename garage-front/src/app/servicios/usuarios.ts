@@ -25,4 +25,8 @@ export class UsuariosService {
   habilitarUsuario(id: string) {
     return this.http.post(environment.apiUrl + '/usuarios/' + id + '/habilitar', {});
   }
+
+  actualizarPerfil(datos: FormData) {
+    return this.http.put(environment.apiUrl + '/usuarios/perfil', datos);
+  }
 }
