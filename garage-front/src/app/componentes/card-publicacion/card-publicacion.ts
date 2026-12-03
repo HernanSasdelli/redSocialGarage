@@ -85,6 +85,9 @@ export class CardPublicacion {
     const yo = this.auth.usuarioActual()._id;
     return this.publicacion().autor._id === yo;
   }
+  puedeBorrar() {
+    return this.esMia() || this.auth.esAdmin();
+  }
 
 
     //abro y cierro el modal

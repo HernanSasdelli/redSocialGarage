@@ -2,10 +2,11 @@ import { Component,signal} from '@angular/core';
 import {  RouterLink, RouterOutlet,Router } from '@angular/router';
 import { Auth } from '../servicios/auth';
 import { Modal } from '../componentes/modal/modal';
+import { SoloAdmin } from '../directivas/solo-admin';
 
 
 @Component({
-  imports: [RouterLink, RouterOutlet, Modal],
+  imports: [RouterLink, RouterOutlet, Modal, SoloAdmin],
   selector: 'app-layout',
   styleUrl: './layout.css',
   templateUrl: './layout.html',

@@ -61,6 +61,11 @@ export class Auth {
         }
         return null;
     }
+
+    esAdmin() {
+        const usuario = this.usuarioActual();
+        return usuario?.tipo === 'admin';
+    }
        
     guardarSesion(respuesta: any) {
         localStorage.setItem('usuario',
