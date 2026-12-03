@@ -1,3 +1,11 @@
-
-
 <router-outlet />
+
+@if (salida.mostrar()) {
+<app-modal
+    titulo="¿Seguro que desea salir?"
+    texto="Tenés datos sin guardar."
+    textoBoton="Salir"
+    textoCancelar="Quedarme"
+    (aceptar)="salida.btnSalir()"
+    (cancelar)="salida.btnQuedarme()" />
+}
