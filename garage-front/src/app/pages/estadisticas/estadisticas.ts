@@ -171,7 +171,7 @@ export class Estadisticas implements OnInit {
       },
       options: {
         scales: {
-          x: { display: false },
+          x: { grid: { display: false } },
           y: { display: false, beginAtZero: true }
         }
       }
