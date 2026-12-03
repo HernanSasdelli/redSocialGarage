@@ -1,0 +1,17 @@
+{
+  "name": "garaje",
+  "short_name": "garaje",
+  "display": "standalone",
+  "scope": "./",
+  "start_url": "./",
+  "background_color": "#A9D8F2",
+  "theme_color": "#F47B20",
+  "icons": [
+    {
+      "src": "Piloto.png",
+      "sizes": "1254x1254",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
