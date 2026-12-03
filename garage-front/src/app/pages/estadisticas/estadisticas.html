@@ -1,0 +1,24 @@
+<h1>Estadísticas</h1>
+
+<form class="rango" [formGroup]="formRango" (ngSubmit)="btnVer()" (input)="mensajeError.set('')">
+  <label>Desde <input type="date" formControlName="desde" /></label>
+  <label>Hasta <input type="date" formControlName="hasta" /></label>
+  <button type="submit">Ver</button>
+</form>
+@if (mensajeError() !== '') {
+<small appAlerta>{{ mensajeError() }}</small>
+}
+
+<section class="grafico">
+  <h2>Publicaciones por usuario</h2>
+  <canvas id="graficoPublicaciones"></canvas>
+</section>
+
+<section class="grafico">
+  <h2>Comentarios por día</h2>
+  <canvas id="graficoComentarios"></canvas>
+</section>
+
+<section class="grafico">
+  <h2>Comentarios por publicación</h2>
+  <canvas id="graficoPorPublicacion"></canvas>

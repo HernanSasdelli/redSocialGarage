@@ -17,6 +17,7 @@ import { adminGuard } from './guards/admin-guard';
 import { NuevoUsuario } from './pages/nuevo-usuario/nuevo-usuario';
 
 import { salidaGuard } from './guards/salida-guard';
+import { Estadisticas } from './pages/estadisticas/estadisticas';
 
 export const routes: Routes = [
      { path:'', component: Cargando},
@@ -32,8 +33,8 @@ export const routes: Routes = [
                { path: 'notificaciones', component: NoEncontrada },
                { path: 'actividad', component: NoEncontrada },
                { path: 'usuarios', component: Usuarios, canActivate: [adminGuard] },
-               { path: 'usuarios/nuevo', component: NuevoUsuario, canActivate: [adminGuard], canDeactivate: [salidaGuard] }
-               
+               { path: 'usuarios/nuevo', component: NuevoUsuario, canActivate: [adminGuard], canDeactivate: [salidaGuard] },
+               { path: 'estadisticas', component: Estadisticas, canActivate: [adminGuard] }
           ],
      },
      

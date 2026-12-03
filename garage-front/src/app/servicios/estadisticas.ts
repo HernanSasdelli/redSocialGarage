@@ -1,0 +1,27 @@
+import { inject, Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { environment } from '../../environments/environment';
+
+export interface Dato {
+  etiqueta: string;
+  cantidad: number;
+}
+
+@Injectable({providedIn:'root'})
+
+export class EstadisticasService {
+
+  private http = inject(HttpClient);
+
+  publicacionesPorUsuario(desde: string, hasta: string) {
+    return this.http.get<Dato[]>(environment.apiUrl + '/estadisticas/publicaciones-por-usuario?desde=' + desde + '&hasta=' + hasta);
+  }
+
+  comentariosPorDia(desde: string, hasta: string) {
+    return this.http.get<Dato[]>(environment.apiUrl + '/estadisticas/comentarios-por-dia?desde=' + desde + '&hasta=' + hasta);
+  }
+
+  comentariosPorPublicacion(desde: string, hasta: string) {
+    return this.http.get<Dato[]>(environment.apiUrl + '/estadisticas/comentarios-por-publicacion?desde=' + desde + '&hasta=' + hasta);
+  }
+}

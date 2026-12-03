@@ -10,9 +10,10 @@ import { AuthModule } from './auth/auth.module';
 import { ArchivosModule } from './archivos/archivos.module';
 import { ConsultasModule } from './consultas/consultas.module';
 import { ComentariosModule } from './comentarios/comentarios.module';
+import { EstadisticasModule } from './estadisticas/estadisticas.module';
 
 @Module({
-  imports: [ConfigModule.forRoot(), MongooseModule.forRoot(process.env.MONGO_URI!), UsuariosModule, PublicacionesModule, AuthModule, ArchivosModule, ConsultasModule, ComentariosModule],
+  imports: [ConfigModule.forRoot(), MongooseModule.forRoot(process.env.MONGO_URI!), UsuariosModule, PublicacionesModule, AuthModule, ArchivosModule, ConsultasModule, ComentariosModule, EstadisticasModule],
   controllers: [AppController],
   providers: [AppService],
 })

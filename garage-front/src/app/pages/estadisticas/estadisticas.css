@@ -1,0 +1,48 @@
+.rango {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  background: var(--modulo);
+  padding: 16px;
+  border-radius: 14px;
+  max-width: 700px;
+}
+
+.rango label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-weight: 700;
+}
+
+.rango input {
+  padding: 8px;
+  border: 1px solid var(--texto-suave);
+  border-radius: 6px;
+  font: inherit;
+}
+
+.rango button {
+  background: var(--acento);
+  color: var(--acento-texto);
+  border: none;
+  border-radius: 20px;
+  padding: 10px 24px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.grafico {
+  background: var(--modulo);
+  padding: 16px;
+  border-radius: 14px;
+  max-width: 700px;
+  margin-top: 16px;
+}
+
+.grafico h2 {
+  margin: 0 0 12px;
+  font-size: 1.1rem;
+}
