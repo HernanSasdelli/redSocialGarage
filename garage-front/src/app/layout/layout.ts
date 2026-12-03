@@ -75,10 +75,12 @@ export class Layout {
   }
 
 
-  //Cerrar sesion
   salir() {
-    this.auth.cerrarSesion();
-    this.router.navigate(['/login']);
+    this.router.navigate(['/login']).then((salio) => {
+      if (salio) {
+        this.auth.cerrarSesion();
+      }
+    });
   }
 
 }

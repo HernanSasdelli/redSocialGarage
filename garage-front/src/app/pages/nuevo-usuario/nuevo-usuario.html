@@ -9,3 +9,11 @@
   <small appAlerta>{{ mensajeError() }}</small>
   }
 </div>
+
+@if (creado()) {
+<app-modal
+    titulo="¡Usuario creado!"
+    texto="Ya puede ingresar al garage."
+    textoBoton="Volver a usuarios"
+    (aceptar)="irAUsuarios()" />
+}

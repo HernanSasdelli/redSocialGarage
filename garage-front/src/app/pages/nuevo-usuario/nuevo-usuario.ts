@@ -5,8 +5,10 @@ import { UsuariosService } from '../../servicios/usuarios';
 import { FormUsuario } from '../../componentes/form-usuario/form-usuario';
 import { Alerta } from '../../directivas/alerta';
 
+import { Modal } from '../../componentes/modal/modal';
+
 @Component({
-  imports: [RouterLink, FormUsuario, Alerta],
+  imports: [RouterLink, FormUsuario, Alerta, Modal],
   selector: 'app-nuevo-usuario',
   styleUrl: './nuevo-usuario.css',
   templateUrl: './nuevo-usuario.html',
@@ -39,8 +41,13 @@ export class NuevoUsuario {
     }
   }
 
+
+  //para reutilizar el modal de registro exitoso
   usuarioCreado() {
     this.creado.set(true);
+  }
+
+  irAUsuarios() {
     this.router.navigate(['/garage/usuarios']);
   }
 
