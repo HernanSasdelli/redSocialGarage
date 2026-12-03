@@ -1,6 +1,8 @@
 import { IsDateString, IsEmail, IsNotEmpty, IsOptional, IsString, Matches } from 'class-validator';
 import { ArchivosModule } from '../../archivos/archivos.module'; 
 
+import { IsIn } from 'class-validator';
+
 export class CreateUsuarioDto {
   @IsString({message:'El nombre tiene que ser texto'})
   @IsNotEmpty({ message: 'El nombre es obligatorio'})
@@ -31,4 +33,8 @@ export class CreateUsuarioDto {
 
   @IsOptional()  
   foto?: string;
+
+  @IsOptional()
+  @IsIn(['usuario', 'admin'], {message:'El tipo tiene que ser usuario o admin'})
+  tipo?: string;
 }

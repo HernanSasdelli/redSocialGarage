@@ -6,9 +6,12 @@ import { Publicacion, PublicacionSchema } from './entities/publicacion.entity';
 import { ArchivosModule } from '../archivos/archivos.module';
 
 import { ConsultasModule } from '../consultas/consultas.module';
+import { Comentario, ComentarioSchema } from '../comentarios/entities/comentario.entity';
 
 @Module({
-  imports: [MongooseModule.forFeature([{ name: Publicacion.name, schema: PublicacionSchema }]),
+  imports: [MongooseModule.forFeature([{ name: Publicacion.name, schema: PublicacionSchema },
+  { name: Comentario.name, schema: ComentarioSchema }]),
+  
   ArchivosModule, ConsultasModule],
 
   controllers: [PublicacionesController],

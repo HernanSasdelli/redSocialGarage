@@ -31,6 +31,10 @@ export class Usuario {
 
   @Prop({ default: true })
   habilitado: boolean;
+  
+//para los registros de ingresos, guardo un array de fechas, cada vez que se loguea se agrega la fecha al array
+  @Prop({ type: [Date], default: [] })
+  registroIngresos: Date[];
 }
 
 export const UsuarioSchema = SchemaFactory.createForClass(Usuario);

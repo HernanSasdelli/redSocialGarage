@@ -8,12 +8,14 @@ import { Model,Types } from 'mongoose';
 import { ConsultasService } from '../consultas/consultas.service';
 import { ConsultaPublicacionesDto } from './dto/consulta-publicaciones.dto';
 import {ForbiddenException} from '@nestjs/common/exceptions/forbidden.exception';
+import { Comentario } from '../comentarios/entities/comentario.entity';
 
 @Injectable()
 export class PublicacionesService {
 
   constructor(@InjectModel(Publicacion.name) private publicacionModel: Model<Publicacion>,
-   private consultasService: ConsultasService) {}
+   private consultasService: ConsultasService,
+   @InjectModel(Comentario.name) private comentarioModel: Model<Comentario>) {}
 
 
   async create(createPublicacionDto: CreatePublicacionDto) {

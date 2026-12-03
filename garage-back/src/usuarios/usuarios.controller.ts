@@ -2,33 +2,56 @@ import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/commo
 import { UsuariosService } from './usuarios.service';
 import { CreateUsuarioDto } from './dto/create-usuario.dto';
 import { UpdateUsuarioDto } from './dto/update-usuario.dto';
+import { UseGuards } from '@nestjs/common';
+import { AuthGuard } from '../guards/auth/auth.guard';
+import { AdminGuard } from '../guards/admin/admin.guard';
+import { UseInterceptors, UploadedFile, HttpCode } from '@nestjs/common';
+import { FileInterceptor } from '@nestjs/platform-express';
+import { memoryStorage } from 'multer';
+import { ArchivosService } from '../archivos/archivos.service';
 
 
 
 @Controller('usuarios')
 export class UsuariosController {
-  constructor(private readonly usuariosService: UsuariosService) {}
+  constructor(private readonly usuariosService: UsuariosService,
+    private archivosService: ArchivosService) {}
 
 
 
+  @UseGuards(AuthGuard, AdminGuard)
   @Get()
   findAll() {
     return this.usuariosService.findAll();
   }
 
+  @UseGuards(AuthGuard)
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.usuariosService.findOne(id);
   }
 
-  @Patch(':id')
-  update(@Param('id') id: string, @Body() updateUsuarioDto: UpdateUsuarioDto) {
-    return this.usuariosService.update(+id, updateUsuarioDto);
+  @UseGuards(AuthGuard, AdminGuard)
+  @Post()
+  @UseInterceptors(FileInterceptor('foto', {storage:memoryStorage(), limits:{fileSize:4 * 1024 * 1024}}))
+  async crearUsuario(@Body() createUsuarioDto: CreateUsuarioDto, @UploadedFile() foto: Express.Multer.File) {
+    if (foto) {
+      createUsuarioDto.foto = await this.archivosService.subirImagen(foto);
+    }
+    return this.usuariosService.crearUsuarioDesdeAdmin(createUsuarioDto);
   }
 
+  @UseGuards(AuthGuard, AdminGuard)
   @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.usuariosService.remove(+id);
+  deshabilitarUsuario(@Param('id') id: string) {
+    return this.usuariosService.deshabilitarUsuario(id);
+  }
+
+  @UseGuards(AuthGuard, AdminGuard)
+  @HttpCode(200)
+  @Post(':id/habilitar')
+  habilitarUsuario(@Param('id') id: string) {
+    return this.usuariosService.habilitarUsuario(id);
   }
 
 

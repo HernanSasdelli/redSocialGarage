@@ -1,13 +1,13 @@
 <section class="perfil">
     <div class= "perfil-foto">
 
-     <img [src]="usuario.foto" | fotoPerfil alt="Foto de perfil" />
+    <img [src]="usuario.foto | fotoPerfil" alt="Foto de perfil" />
 
     </div>
     
     <div class="perfil-datos">
         <h1>{{ usuario.nombre }} {{ usuario.apellido }}</h1>
-        <p>&#64;{{ usuario.usuario }}</p>
+        <p>{{ usuario.usuario }}</p>
         <p>{{ usuario.correo }}</p>
         <p>Nacimiento: {{ usuario.fechaNacimiento | date:'dd/MM/yyyy' }}</p>
         <p>{{ usuario.descripcion }}</p>

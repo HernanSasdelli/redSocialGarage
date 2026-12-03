@@ -4,10 +4,12 @@ import { UsuariosController } from './usuarios.controller';
 
 import { MongooseModule } from '@nestjs/mongoose';
 import { Usuario, UsuarioSchema } from './entities/usuario.entity';
+import { ArchivosModule } from '../archivos/archivos.module';
+
 
 @Module({
 
-  imports: [MongooseModule.forFeature([{ name: Usuario.name, schema: UsuarioSchema }]),],
+  imports: [MongooseModule.forFeature([{ name: Usuario.name, schema: UsuarioSchema }]), ArchivosModule],
   controllers: [UsuariosController],
   providers: [UsuariosService],
   exports: [UsuariosService],

@@ -8,7 +8,7 @@ import { PublicacionesService } from '../../servicios/publicaciones';
 import { FotoPerfilPipe } from '../../pipes/foto-perfil-pipe';
 
 @Component({
-  imports: [CardPublicacion, DatePipe],
+  imports: [CardPublicacion, DatePipe, FotoPerfilPipe],
   selector: 'app-perfil',
   styleUrl: './perfil.css',
   templateUrl: './perfil.html',

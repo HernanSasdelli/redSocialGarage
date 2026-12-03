@@ -7,6 +7,7 @@ import * as bcrypt from 'bcrypt';
 import {CreateUsuarioDto} from '../usuarios/dto/create-usuario.dto';
 import { ArchivosService } from '../archivos/archivos.service';
 import { JwtService } from '@nestjs/jwt';
+import { ForbiddenException } from '@nestjs/common';
 
 @Injectable()
 export class AuthService {
@@ -23,6 +24,7 @@ export class AuthService {
         if (usuarioExiste) {
         throw new ConflictException('El nombre de usuario ya está en uso');
         }
+        createUsuarioDto.tipo = 'usuario';
 
         if (foto) {
             createUsuarioDto.foto = await this.archivosService.subirImagen(foto);
@@ -44,6 +46,12 @@ export class AuthService {
         if (!coincide) {
             throw new UnauthorizedException('Credenciales inválidas');
         }
+
+        
+        if (!usuario.habilitado) {
+            throw new ForbiddenException('Tu usuario está deshabilitado. No podés ingresar a la aplicación');
+        }
+        await this.usuariosService.registrarIngreso(usuario._id.toString());
 
         const usuarioCompleto = await this.usuariosService.findOne(usuario._id.toString());
         const token = await this.generarToken(usuario._id.toString(), usuario.usuario, usuario.tipo);

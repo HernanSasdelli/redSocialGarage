@@ -9,6 +9,9 @@ import { Usuario } from './entities/usuario.entity';
 import * as bcrypt from 'bcrypt';
 import { LoginDto } from './dto/login.dto';
 
+import { NotFoundException } from '@nestjs/common';
+import { Types } from 'mongoose';
+
 
 @Injectable()
 export class UsuariosService {
@@ -24,19 +27,12 @@ export class UsuariosService {
     return await this.usuarioModel.create(createUsuarioDto);
   }
 
-  async findAll() {//sin sacar la clave mostraba todo en el back de vercel
-    return await this.usuarioModel.find().select('-clave');
+  async findAll() {//sin sacar la clave mostraba todo en el back de vercel//ahora tampoco muestra el registro
+    return await this.usuarioModel.find().select('-clave -registroIngresos');
   }
 
   async findOne(id: string) {
      return await this.usuarioModel.findById(id).select('-clave');
-  }
-  update(id: number, updateUsuarioDto: UpdateUsuarioDto) {
-    return `This action updates a #${id} usuario`;
-  }
-
-  remove(id: number) {
-    return `This action removes a #${id} usuario`;
   }
 
 
@@ -47,6 +43,54 @@ export class UsuariosService {
   async buscarPorUsuario(usuario: string) {
     return await this.usuarioModel.findOne({usuario:usuario});
 }
+
+
+  async revisarUsuariosRepetidos(correo: string, usuario: string) {
+    const correoExiste = await this.buscarPorCorreo(correo);
+    if (correoExiste) {
+      throw new ConflictException('El correo ya está en uso');
+    }
+    const usuarioExiste = await this.buscarPorUsuario(usuario);
+    if (usuarioExiste) {
+      throw new ConflictException('El nombre de usuario ya está en uso');
+    }
+  }
+
+  async crearUsuarioDesdeAdmin(createUsuarioDto: CreateUsuarioDto) {
+    await this.revisarUsuariosRepetidos(createUsuarioDto.correo, createUsuarioDto.usuario);
+    const usuarioNuevo = await this.create(createUsuarioDto);
+    return await this.findOne(usuarioNuevo._id.toString());
+  }
+
+  async buscarUsuarioPorId(id: string) {
+    if (!Types.ObjectId.isValid(id)) {
+      throw new NotFoundException('El usuario no existe');
+    }
+    const usuario = await this.usuarioModel.findById(id);
+    if (!usuario) {
+      throw new NotFoundException('El usuario no existe');
+    }
+    return usuario;
+  }
+
+  async deshabilitarUsuario(id: string) {
+    await this.buscarUsuarioPorId(id);
+    await this.usuarioModel.findByIdAndUpdate(id, {habilitado:false});
+    return {mensaje:'Usuario deshabilitado'};
+  }
+
+  async habilitarUsuario(id: string) {
+    await this.buscarUsuarioPorId(id);
+    await this.usuarioModel.findByIdAndUpdate(id, {habilitado:true});
+    return {mensaje:'Usuario habilitado'};
+  }
+
+  async registrarIngreso(id: string) {
+    const usuario = await this.buscarUsuarioPorId(id);
+    const lista = usuario.registroIngresos;
+    lista.push(new Date());
+    await this.usuarioModel.findByIdAndUpdate(id, {registroIngresos:lista});
+  }
 
 
 
