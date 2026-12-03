@@ -1,7 +1,7 @@
 
 <section class="pantalla">
  <video class="video-fondo" src="auto.mp4" autoplay muted [muted]="true" loop playsinline></video>
-  <form class="recuadro" [formGroup]="formLogin" (ngSubmit)="ingresar()">
+  <form class="recuadro" [formGroup]="formLogin" (ngSubmit)="ingresar()" (input)="mensajeError.set('')">
     <h1 class="logo">garaje</h1>
     <h2>Ingresar</h2>
 

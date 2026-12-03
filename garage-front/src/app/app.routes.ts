@@ -11,6 +11,8 @@ import { NoEncontrada } from './pages/no-encontrada/no-encontrada';
 import { authGuard } from './guards/auth-guard';
 import { Cargando } from './pages/cargando/cargando';
 import { VerPublicacion } from './pages/ver-publicacion/ver-publicacion';
+import { Usuarios } from './pages/usuarios/usuarios';
+import { adminGuard } from './guards/admin-guard';
 
 export const routes: Routes = [
      { path:'', component: Cargando},
@@ -24,7 +26,8 @@ export const routes: Routes = [
                { path: 'publicar', component: CrearPublicacion },
                { path: 'publicaciones', component: Publicaciones},
                { path: 'notificaciones', component: NoEncontrada },
-               { path: 'actividad', component: NoEncontrada }
+               { path: 'actividad', component: NoEncontrada },
+               { path: 'usuarios', component: Usuarios, canActivate: [adminGuard] }
           ],
      },
      

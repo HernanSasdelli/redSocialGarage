@@ -182,13 +182,37 @@ svg {
   color: #101820;
 }
 
-/* pantallas chicas: se esconde la columna decorativa */
-@media (max-width: 900px) {
+/* pantallas medianas: se esconde el numero antes de que apriete el centro */
+@media (max-width: 1100px) {
   .marco {
-    grid-template-columns: 200px minmax(0, 1fr);
+    grid-template-columns: minmax(190px, 250px) minmax(0, 1fr);
   }
 
   .derecha {
+    display: none;
+  }
+}
+
+/* pantallas angostas: el menu queda solo con iconos, como instagram */
+@media (max-width: 760px) {
+  .marco {
+    grid-template-columns: 64px minmax(0, 1fr);
+    column-gap: 16px;
+  }
+
+  .logo,
+  .lateral a,
+  .lateral .salir {
+    font-size: 0;
+    justify-content: center;
+    gap: 0;
+  }
+
+  .logo {
+    margin: 0 0 18px 0;
+  }
+
+  .lateral .pie {
     display: none;
   }
 }

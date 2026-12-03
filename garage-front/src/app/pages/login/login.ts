@@ -52,10 +52,14 @@ export class Login {
         
         if (error.status === 401){
           this.mensajeError.set('Correo o contraseña incorrectos');
+        }else if (error.status === 403){//auth/auth.service.ts aca esta el error 403
+          this.mensajeError.set(error.error.message);
         }else{
           this.mensajeError.set('No se pudo conectar con el servidor');
         }
       }
     });
   }
+
+
 }

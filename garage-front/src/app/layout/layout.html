@@ -10,36 +10,36 @@
     </div>
 
     <nav>
-      <a routerLink="/garage/publicaciones" routerLinkActive="activo">
+      <a routerLink="/garage/publicaciones" routerLinkActive="activo" title="Inicio">
         <svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
         Inicio
       </a>
-      <a routerLink="/garage/notificaciones" routerLinkActive="activo">
+      <a routerLink="/garage/notificaciones" routerLinkActive="activo" title="Notificaciones">
         <svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>
         Notificaciones
       </a>
-      <a routerLink="/garage/actividad" routerLinkActive="activo">
+      <a routerLink="/garage/actividad" routerLinkActive="activo" title="Actividad">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
         Actividad
       </a>
-      <a routerLink="/garage/perfil" routerLinkActive="activo">
+      <a routerLink="/garage/perfil" routerLinkActive="activo" title="Mi perfil">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
         Mi perfil
       </a>
-      <a *appSoloAdmin routerLink="/garage/usuarios" routerLinkActive="activo">
+      <a *appSoloAdmin routerLink="/garage/usuarios" routerLinkActive="activo" title="Usuarios">
         <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 20a6.5 6.5 0 0 0-2.5-5.1"/></svg>
         Usuarios
       </a>
     </nav>
 
-    <a class="crear" routerLink="/garage/publicar">
+    <a class="crear" routerLink="/garage/publicar" title="Crear publicación">
       <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
       Crear publicación
     </a>
 
     <hr />
 
-    <button class="salir" type="button" (click)="salir()">
+    <button class="salir" type="button" (click)="salir()" title="Cerrar sesión">
       <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
       Cerrar sesión
     </button>

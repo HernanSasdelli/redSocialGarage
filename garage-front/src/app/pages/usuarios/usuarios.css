@@ -1,0 +1,123 @@
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 700px;
+}
+
+.fila {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--modulo);
+  padding: 12px 16px;
+  border-radius: 14px;
+}
+
+.fila.deshabilitado {
+  opacity: 0.5;
+}
+
+.fila img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.datos {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.datos p {
+  margin: 2px 0 0;
+  color: var(--texto-suave);
+}
+
+.etiqueta {
+  margin-left: 8px;
+  background: var(--acento);
+  color: var(--acento-texto);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+.fila button {
+  border: none;
+  border-radius: 20px;
+  padding: 8px 16px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.deshabilitar {
+  background: #d32f2f;
+  color: white;
+}
+
+.habilitar {
+  background: #2e7d32;
+  color: white;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 700px;
+  background: var(--modulo);
+  padding: 20px;
+  border-radius: 14px;
+  margin-bottom: 24px;
+}
+
+.formulario label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.doble {
+  display: flex;
+  gap: 12px;
+}
+
+.tipos {
+  display: flex;
+  gap: 20px;
+}
+
+.tipos label {
+  flex-direction: row;
+  align-items: center;
+  flex: 0;
+  white-space: nowrap;
+}
+
+.formulario button {
+  background: var(--acento);
+  color: var(--acento-texto);
+  border: none;
+  border-radius: 20px;
+  padding: 10px 24px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+.error {
+  color: #d32f2f;
+}
+
+.ok {
+  color: #2e7d32;
+  font-weight: 700;
+}
