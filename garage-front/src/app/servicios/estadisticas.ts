@@ -29,4 +29,16 @@ export class EstadisticasService {
   comentariosPorPublicacion(desde: string, hasta: string) {
     return this.http.get<Promedio>(environment.apiUrl + '/estadisticas/comentarios-por-publicacion?desde=' + desde + '&hasta=' + hasta);
   }
+
+  ingresosPorUsuario(desde: string, hasta: string) {
+    return this.http.get<Dato[]>(environment.apiUrl + '/estadisticas/ingresos-por-usuario?desde=' + desde + '&hasta=' + hasta);
+  }
+
+  visitasPorUsuario(desde: string, hasta: string) {
+    return this.http.get<Dato[]>(environment.apiUrl + '/estadisticas/visitas-por-usuario?desde=' + desde + '&hasta=' + hasta);
+  }
+
+  meGustaPorDia(desde: string, hasta: string) {
+    return this.http.get<Dato[]>(environment.apiUrl + '/estadisticas/me-gusta-por-dia?desde=' + desde + '&hasta=' + hasta);
+  }
 }

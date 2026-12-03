@@ -53,6 +53,10 @@ export class Estadisticas implements OnInit {
     this.estadisticasService.publicacionesPorUsuario(valores.desde!, valores.hasta!).subscribe(datos => this.dibujarPublicaciones(datos));
     this.estadisticasService.comentariosPorDia(valores.desde!, valores.hasta!).subscribe(datos => this.dibujarComentarios(datos));
     this.estadisticasService.comentariosPorPublicacion(valores.desde!, valores.hasta!).subscribe(datos => this.dibujarPorPublicacion(datos));
+    //nuevo
+    this.estadisticasService.ingresosPorUsuario(valores.desde!, valores.hasta!).subscribe(datos => this.dibujarIngresos(datos));
+    this.estadisticasService.visitasPorUsuario(valores.desde!, valores.hasta!).subscribe(datos => this.dibujarVisitas(datos));
+    this.estadisticasService.meGustaPorDia(valores.desde!, valores.hasta!).subscribe(datos => this.dibujarMeGusta(datos));
   }
 
 
@@ -115,6 +119,61 @@ export class Estadisticas implements OnInit {
       },
       options: {
         scales: { y: { beginAtZero: true } }
+      }
+    });
+    this.graficos.push(grafico);
+  }
+
+
+
+  //para las 3 nuevas
+    //cuantos login x usuario /BARRAS
+  dibujarIngresos(datos: Dato[]) {
+    const separados = this.separarDatos(datos);
+    const grafico = new Chart('graficoIngresos', {
+      type: 'bar',
+      data: {
+        labels: separados.etiquetas,
+        datasets: [{ label: 'Ingresos', data: separados.cantidades, backgroundColor: '#5bb8e8', barThickness: 28 }]
+      },
+      options: {
+        indexAxis: 'y',
+        scales: { x: { beginAtZero: true, suggestedMax: 5, ticks: { precision: 0 } } }
+      }
+    });
+    this.graficos.push(grafico);
+  }
+
+  //visitas NARANJA
+  dibujarVisitas(datos: Dato[]) {
+    const separados = this.separarDatos(datos);
+    const grafico = new Chart('graficoVisitas', {
+      type: 'bar',
+      data: {
+        labels: separados.etiquetas,
+        datasets: [{ label: 'Visitas', data: separados.cantidades, backgroundColor: '#f47f20' }]
+      },
+      options: {
+        scales: { y: { beginAtZero: true, suggestedMax: 5, ticks: { precision: 0 } } }
+      }
+    });
+    this.graficos.push(grafico);
+  }
+
+  //me gusta dados por dia
+  dibujarMeGusta(datos: Dato[]) {
+    const separados = this.separarDatos(datos);
+    const grafico = new Chart('graficoMeGusta', {
+      type: 'line',
+      data: {
+        labels: separados.etiquetas,
+        datasets: [{ label: 'Me gusta', data: separados.cantidades, borderColor: '#2b9bd6', backgroundColor: '#2b9bd6', pointRadius: 5 }]
+      },
+      options: {
+        scales: {
+          x: { display: false },
+          y: { display: false, beginAtZero: true }
+        }
       }
     });
     this.graficos.push(grafico);

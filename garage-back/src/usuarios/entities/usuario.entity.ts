@@ -35,6 +35,9 @@ export class Usuario {
 //para los registros de ingresos, guardo un array de fechas, cada vez que se loguea se agrega la fecha al array
   @Prop({ type: [Date], default: [] })
   registroIngresos: Date[];
+
+  @Prop({ type: [Date], default: [] })
+  registroVisitas: Date[];
   
   //el capricho
   @Prop({ default: 9 })

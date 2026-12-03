@@ -13,6 +13,12 @@
   <button type="button" [class.activa]="pestana() === 'publicaciones'" (click)="btnPestana('publicaciones')">Publicaciones por usuario</button>
   <button type="button" [class.activa]="pestana() === 'comentarios'" (click)="btnPestana('comentarios')">Comentarios por día</button>
     <button type="button" [class.activa]="pestana() === 'porPublicacion'" (click)="btnPestana('porPublicacion')">Promedio de comentarios por publicación</button>
+
+</nav>
+<nav class="pestanas">
+  <button type="button" [class.activa]="pestana() === 'ingresos'" (click)="btnPestana('ingresos')">Ingresos por usuario</button>
+  <button type="button" [class.activa]="pestana() === 'visitas'" (click)="btnPestana('visitas')">Visitas al perfil</button>
+  <button type="button" [class.activa]="pestana() === 'meGusta'" (click)="btnPestana('meGusta')">Me gusta por día</button>
 </nav>
 
 <section class="grafico" [hidden]="pestana() !== 'publicaciones'">
@@ -25,4 +31,18 @@
 
 <section class="grafico" [hidden]="pestana() !== 'porPublicacion'">
   <canvas id="graficoPorPublicacion"></canvas>
+</section>
+
+
+
+<section class="grafico" [hidden]="pestana() !== 'ingresos'">
+  <canvas id="graficoIngresos"></canvas>
+</section>
+
+<section class="grafico" [hidden]="pestana() !== 'visitas'">
+  <canvas id="graficoVisitas"></canvas>
+</section>
+
+<section class="grafico" [hidden]="pestana() !== 'meGusta'">
+  <canvas id="graficoMeGusta"></canvas>
 </section>

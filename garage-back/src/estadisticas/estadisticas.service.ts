@@ -108,4 +108,44 @@ export class EstadisticasService {
     return {dias:dias, promedioTotal:this.calcularPromedio(comentarios)};
   }
 
+  contarEnRango(fechas: Date[], rango: RangoDto) {
+    const limites = this.armarRango(rango);
+    return fechas.filter(fecha => fecha >= limites.$gte && fecha <= limites.$lte).length;
+  }
+
+  async ingresosPorUsuario(rango: RangoDto) {
+    const usuarios = await this.usuarioModel.find().select('usuario registroIngresos');
+    const lista: {etiqueta: string, cantidad: number}[] = [];
+    for (const usuario of usuarios) {
+      lista.push({etiqueta:usuario.usuario, cantidad:this.contarEnRango(usuario.registroIngresos, rango)});
+    }
+    return lista;
+  }
+
+  async visitasPorUsuario(rango: RangoDto) {
+    const usuarios = await this.usuarioModel.find().select('usuario registroVisitas');
+    const lista: {etiqueta: string, cantidad: number}[] = [];
+    for (const usuario of usuarios) {
+      lista.push({etiqueta:usuario.usuario, cantidad:this.contarEnRango(usuario.registroVisitas, rango)});
+    }
+    return lista;
+  }
+
+  async meGustaPorDia(rango: RangoDto) {
+    const publicaciones = await this.publicacionModel.find({activo:true}).select('meGusta');
+    const dias = this.armarDias(rango);
+    for (const publicacion of publicaciones) {
+      for (const meGusta of publicacion.meGusta) {
+        if (meGusta.fecha) {
+          const etiqueta = meGusta.fecha.toISOString().slice(0, 10);
+          const dia = dias.find(item => item.etiqueta === etiqueta);
+          if (dia) {
+            dia.cantidad++;
+          }
+        }
+      }
+    }
+    return dias;
+  }
+
 }

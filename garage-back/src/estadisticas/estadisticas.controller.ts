@@ -23,4 +23,19 @@ export class EstadisticasController {
   comentariosPorPublicacion(@Query() rango: RangoDto) {
     return this.estadisticasService.comentariosPorPublicacion(rango);
   }
+
+  @Get('ingresos-por-usuario')
+  ingresosPorUsuario(@Query() rango: RangoDto) {
+    return this.estadisticasService.ingresosPorUsuario(rango);
+  }
+
+  @Get('visitas-por-usuario')
+  visitasPorUsuario(@Query() rango: RangoDto) {
+    return this.estadisticasService.visitasPorUsuario(rango);
+  }
+
+  @Get('me-gusta-por-dia')
+  meGustaPorDia(@Query() rango: RangoDto) {
+    return this.estadisticasService.meGustaPorDia(rango);
+  }
 }
