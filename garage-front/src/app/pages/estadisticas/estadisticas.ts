@@ -15,6 +15,7 @@ export class Estadisticas implements OnInit {
   private estadisticasService = inject(EstadisticasService);
 
   mensajeError = signal('');
+  pestana = signal('publicaciones');
   graficos: Chart[] = [];
 
   formRango = new FormGroup({
@@ -34,6 +35,10 @@ export class Estadisticas implements OnInit {
     const fecha = new Date();
     fecha.setMonth(fecha.getMonth() - 1);
     return fecha.toISOString().slice(0, 10);
+  }
+
+  btnPestana(nombre: string) {
+    this.pestana.set(nombre);
   }
 
   btnVer() {
@@ -56,43 +61,59 @@ export class Estadisticas implements OnInit {
     this.graficos = [];
   }
 
-  dibujarPublicaciones(datos: Dato[]) {
-    this.armarGrafico('graficoPublicaciones', 'bar', datos, 'Publicaciones');
-  }
-
-  dibujarComentarios(datos: Dato[]) {
-    this.armarGrafico('graficoComentarios', 'line', datos, 'Comentarios');
-  }
-
-  dibujarPorPublicacion(datos: Dato[]) {
-    this.armarGrafico('graficoPorPublicacion', 'pie', datos, 'Comentarios');
-  }
-
-  armarGrafico(idCanvas: string, tipo: 'bar' | 'line' | 'pie', datos: Dato[], titulo: string) {
+  separarDatos(datos: Dato[]) {
     const etiquetas: string[] = [];
     const cantidades: number[] = [];
     for (const dato of datos) {
       etiquetas.push(dato.etiqueta);
       cantidades.push(dato.cantidad);
     }
-    const grafico = new Chart(idCanvas, {
-      type: tipo,
-      data: {
-        labels: etiquetas,
-        datasets: [{ label: titulo, data: cantidades, backgroundColor: ['#f47f20', '#5bb8e8', '#1b2a4a', '#ffb36b', '#9fd6f2', '#4a5d80'], borderColor: '#f47f20' }]
-      },
-      options: this.armarOpciones(tipo)
-    });
+    return {etiquetas:etiquetas, cantidades:cantidades};
   }
 
-    armarOpciones(tipo: 'bar' | 'line' | 'pie') {
-    if (tipo === 'pie') {
-      return {};
-    }
-    return {
-      scales: {
-        y: { beginAtZero: true, ticks: { precision: 0 } }
+  dibujarPublicaciones(datos: Dato[]) {
+    const separados = this.separarDatos(datos);
+    const grafico = new Chart('graficoPublicaciones', {
+      type: 'bar',
+      data: {
+        labels: separados.etiquetas,
+        datasets: [{ label: 'Publicaciones', data: separados.cantidades, backgroundColor: '#f47f20' }]
+      },
+      options: {
+        indexAxis: 'y',
+        scales: { x: { beginAtZero: true, ticks: { precision: 0 } } }
       }
-    };
+    });
+    this.graficos.push(grafico);
+  }
+
+  dibujarComentarios(datos: Dato[]) {
+    const separados = this.separarDatos(datos);
+    const grafico = new Chart('graficoComentarios', {
+      type: 'line',
+      data: {
+        labels: separados.etiquetas,
+        datasets: [{ label: 'Comentarios', data: separados.cantidades, borderColor: '#f47f20', backgroundColor: '#f47f20' }]
+      },
+      options: {
+        scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+      }
+    });
+    this.graficos.push(grafico);
+  }
+
+  dibujarPorPublicacion(datos: Dato[]) {
+    const separados = this.separarDatos(datos);
+    const grafico = new Chart('graficoPorPublicacion', {
+      type: 'line',
+      data: {
+        labels: separados.etiquetas,
+        datasets: [{ label: 'Comentarios', data: separados.cantidades, fill: true, tension: 0.3, borderColor: '#2b9bd6', backgroundColor: 'rgba(91, 184, 232, 0.8)', pointRadius: 0 }]
+      },
+      options: {
+        scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+      }
+    });
+    this.graficos.push(grafico);
   }
 }

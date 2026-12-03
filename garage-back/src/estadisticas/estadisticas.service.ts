@@ -4,12 +4,14 @@ import { Model } from 'mongoose';
 import { Publicacion } from '../publicaciones/entities/publicacion.entity';
 import { Comentario } from '../comentarios/entities/comentario.entity';
 import { RangoDto } from './dto/rango.dto';
+import { Usuario } from '../usuarios/entities/usuario.entity';
 
 @Injectable()
 export class EstadisticasService {
 
   constructor(@InjectModel(Publicacion.name) private publicacionModel: Model<Publicacion>,
-    @InjectModel(Comentario.name) private comentarioModel: Model<Comentario>) {}
+    @InjectModel(Comentario.name) private comentarioModel: Model<Comentario>,
+    @InjectModel(Usuario.name) private usuarioModel: Model<Usuario>) {}
 
   armarRango(rango: RangoDto) {
     const inicio = new Date(rango.desde);
@@ -31,28 +33,53 @@ export class EstadisticasService {
     return resultado;
   }
 
+  async armarUsuarios() {
+    const usuarios = await this.usuarioModel.find().select('usuario');
+    const lista: {etiqueta: string, cantidad: number}[] = [];
+    for (const usuario of usuarios) {
+      lista.push({etiqueta:usuario.usuario, cantidad:0});
+    }
+    return lista;
+  }
+
   async publicacionesPorUsuario(rango: RangoDto) {
     const publicaciones = await this.publicacionModel.find({activo:true, fecha:this.armarRango(rango)})
       .populate('autor', 'usuario');
-    const etiquetas: string[] = [];
+    const lista = await this.armarUsuarios();
     for (const publicacion of publicaciones) {
       const autor: any = publicacion.autor;
-      if (autor) {
-        etiquetas.push(autor.usuario);
+      const item = lista.find(elemento => autor && elemento.etiqueta === autor.usuario);
+      if (item) {
+        item.cantidad++;
       }
     }
-    return this.contarPorEtiqueta(etiquetas);
+    return lista;
+  }
+
+  armarDias(rango: RangoDto) {
+    const dias: {etiqueta: string, cantidad: number}[] = [];
+    const dia = new Date(rango.desde);
+    const fin = new Date(rango.hasta);
+    while (dia <= fin) {
+      dias.push({etiqueta:dia.toISOString().slice(0, 10), cantidad:0});
+      dia.setDate(dia.getDate() + 1);
+    }
+    return dias;
   }
 
   async comentariosPorDia(rango: RangoDto) {
-    const comentarios = await this.comentarioModel.find({activo:true, fecha:this.armarRango(rango)})
-      .sort({fecha:1});
-    const etiquetas: string[] = [];
+    const comentarios = await this.comentarioModel.find({activo:true, fecha:this.armarRango(rango)});
+    const dias = this.armarDias(rango);
     for (const comentario of comentarios) {
-      etiquetas.push(comentario.fecha.toISOString().slice(0, 10));
+      const etiqueta = comentario.fecha.toISOString().slice(0, 10);
+      const dia = dias.find(item => item.etiqueta === etiqueta);
+      if (dia) {
+        dia.cantidad++;
+      }
     }
-    return this.contarPorEtiqueta(etiquetas);
+    return dias;
   }
+
 
   async comentariosPorPublicacion(rango: RangoDto) {
     const comentarios = await this.comentarioModel.find({activo:true, fecha:this.armarRango(rango)})

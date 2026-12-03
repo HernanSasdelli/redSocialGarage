@@ -9,16 +9,20 @@
 <small appAlerta>{{ mensajeError() }}</small>
 }
 
-<section class="grafico">
-  <h2>Publicaciones por usuario</h2>
+<nav class="pestanas">
+  <button type="button" [class.activa]="pestana() === 'publicaciones'" (click)="btnPestana('publicaciones')">Publicaciones por usuario</button>
+  <button type="button" [class.activa]="pestana() === 'comentarios'" (click)="btnPestana('comentarios')">Comentarios por día</button>
+  <button type="button" [class.activa]="pestana() === 'porPublicacion'" (click)="btnPestana('porPublicacion')">Comentarios por publicación</button>
+</nav>
+
+<section class="grafico" [hidden]="pestana() !== 'publicaciones'">
   <canvas id="graficoPublicaciones"></canvas>
 </section>
 
-<section class="grafico">
-  <h2>Comentarios por día</h2>
+<section class="grafico" [hidden]="pestana() !== 'comentarios'">
   <canvas id="graficoComentarios"></canvas>
 </section>
 
-<section class="grafico">
-  <h2>Comentarios por publicación</h2>
+<section class="grafico" [hidden]="pestana() !== 'porPublicacion'">
   <canvas id="graficoPorPublicacion"></canvas>
+</section>
