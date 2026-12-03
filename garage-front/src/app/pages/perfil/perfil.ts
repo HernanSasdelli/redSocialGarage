@@ -10,6 +10,7 @@ import { ReactiveFormsModule, FormControl, FormGroup, Validators } from '@angula
 import { UsuariosService } from '../../servicios/usuarios';
 import { RestantesPipe } from '../../pipes/restantes-pipe';
 import { Alerta } from '../../directivas/alerta';
+import { ScrollInfinito } from '../../directivas/scroll-infinito';
 
 @Component({
   imports: [CardPublicacion, DatePipe, FotoPerfilPipe, ReactiveFormsModule, RestantesPipe, Alerta],
@@ -30,6 +31,7 @@ export class Perfil {
   publicaciones = signal<Publicacion[]>([]);
   total = signal(0);
   limit = 3;
+  cargando = false;
 
   editando = signal(false);
   vistaPrevia = signal('');
@@ -51,6 +53,7 @@ export class Perfil {
   }
 
   verMas() {
+    this.cargando = true;
     const desde = this.publicaciones().length;
     this.publicacionesService.traer('fecha', desde, this.limit, this.usuario()._id).subscribe((resultado) => {
       const lista = this.publicaciones();
@@ -59,7 +62,15 @@ export class Perfil {
       }
       this.publicaciones.set([...lista]);
       this.total.set(resultado.total);
+      this.cargando = false;
     });
+  }
+
+  alLlegarAlFinal() {
+    if (this.cargando || !this.hayMas()) {
+      return;
+    }
+    this.verMas();
   }
     
   //vacio la lista y traigo de nuevo las ultimas(es para el borrar este)

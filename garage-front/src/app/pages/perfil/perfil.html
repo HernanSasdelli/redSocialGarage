@@ -65,6 +65,11 @@
     <app-card-publicacion [publicacion]="pub" (borrada)="recargar()" />
 }
 
+
+<!--
 @if (hayMas()) {
   <button type="button" class="ver-mas" (click)="verMas()">Ver más publicaciones</button>
 }
+-->
+
+<div appScrollInfinito (llegoAlFinal)="alLlegarAlFinal()"></div>

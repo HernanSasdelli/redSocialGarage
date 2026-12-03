@@ -11,10 +11,8 @@
   <p class="vacio">Todavía no hay publicaciones.</p>
 }
 
-@if (totalPaginas() > 1) {
-  <div class="paginado">
-    <button type="button" [disabled]="!hayAnterior()" (click)="anterior()">Anterior</button>
-    <span>Página {{ paginaActual() }} de {{ totalPaginas() }}</span>
-    <button type="button" [disabled]="!haySiguiente()" (click)="siguiente()">Siguiente</button>
-  </div>
+<div appScrollInfinito (llegoAlFinal)="cargarMas()"></div>
+
+@if (!hayMas() && publicaciones().length > 0) {
+  <p class="vacio">No hay más publicaciones.</p>
 }
