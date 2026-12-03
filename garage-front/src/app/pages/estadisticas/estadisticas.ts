@@ -1,7 +1,7 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Chart } from 'chart.js/auto';
-import { EstadisticasService, Dato } from '../../servicios/estadisticas';
+import { EstadisticasService, Dato, Promedio } from '../../servicios/estadisticas';
 import { Alerta } from '../../directivas/alerta';
 
 @Component({
@@ -16,6 +16,7 @@ export class Estadisticas implements OnInit {
 
   mensajeError = signal('');
   pestana = signal('publicaciones');
+  promedioTotal = signal(0);
   graficos: Chart[] = [];
 
   formRango = new FormGroup({
@@ -54,6 +55,7 @@ export class Estadisticas implements OnInit {
     this.estadisticasService.comentariosPorPublicacion(valores.desde!, valores.hasta!).subscribe(datos => this.dibujarPorPublicacion(datos));
   }
 
+
   borrarGraficos() {
     for (const grafico of this.graficos) {
       grafico.destroy();
@@ -71,47 +73,48 @@ export class Estadisticas implements OnInit {
     return {etiquetas:etiquetas, cantidades:cantidades};
   }
 
+  //publicaciones x uxsuario (DONA)
   dibujarPublicaciones(datos: Dato[]) {
     const separados = this.separarDatos(datos);
     const grafico = new Chart('graficoPublicaciones', {
-      type: 'bar',
+      type: 'doughnut',
       data: {
         labels: separados.etiquetas,
-        datasets: [{ label: 'Publicaciones', data: separados.cantidades, backgroundColor: '#f47f20' }]
-      },
-      options: {
-        indexAxis: 'y',
-        scales: { x: { beginAtZero: true, ticks: { precision: 0 } } }
+        datasets: [{ label: 'Publicaciones', data: separados.cantidades, backgroundColor: ['#f47f20', '#5bb8e8', '#2b9bd6', '#ffb347', '#1f3a5f', '#9fd8f5', '#c85a00', '#7a7a7a'] }]
       }
     });
     this.graficos.push(grafico);
   }
 
+  //comentarios por dia
   dibujarComentarios(datos: Dato[]) {
     const separados = this.separarDatos(datos);
     const grafico = new Chart('graficoComentarios', {
-      type: 'line',
+      type: 'bar',
       data: {
         labels: separados.etiquetas,
-        datasets: [{ label: 'Comentarios', data: separados.cantidades, borderColor: '#f47f20', backgroundColor: '#f47f20' }]
+        datasets: [{ label: 'Comentarios', data: separados.cantidades, backgroundColor: '#f47f20' }]
       },
       options: {
-        scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+        indexAxis: 'y',
+        scales: { x: { beginAtZero: true, suggestedMax: 5, ticks: { precision: 0 } } }
       }
     });
     this.graficos.push(grafico);
   }
 
-  dibujarPorPublicacion(datos: Dato[]) {
-    const separados = this.separarDatos(datos);
+  //promedio de comentarios x dia
+  dibujarPorPublicacion(datos: Promedio) {
+    this.promedioTotal.set(datos.promedioTotal);
+    const separados = this.separarDatos(datos.dias);
     const grafico = new Chart('graficoPorPublicacion', {
       type: 'line',
       data: {
         labels: separados.etiquetas,
-        datasets: [{ label: 'Comentarios', data: separados.cantidades, fill: true, tension: 0.3, borderColor: '#2b9bd6', backgroundColor: 'rgba(91, 184, 232, 0.8)', pointRadius: 0 }]
+        datasets: [{ label: 'Promedio', data: separados.cantidades, fill: true, tension: 0.3, borderColor: '#2b9bd6', backgroundColor: 'rgba(91, 184, 232, 0.8)', pointRadius: 0 }]
       },
       options: {
-        scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+        scales: { y: { beginAtZero: true } }
       }
     });
     this.graficos.push(grafico);

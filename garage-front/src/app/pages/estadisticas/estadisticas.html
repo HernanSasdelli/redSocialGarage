@@ -12,7 +12,7 @@
 <nav class="pestanas">
   <button type="button" [class.activa]="pestana() === 'publicaciones'" (click)="btnPestana('publicaciones')">Publicaciones por usuario</button>
   <button type="button" [class.activa]="pestana() === 'comentarios'" (click)="btnPestana('comentarios')">Comentarios por día</button>
-  <button type="button" [class.activa]="pestana() === 'porPublicacion'" (click)="btnPestana('porPublicacion')">Comentarios por publicación</button>
+    <button type="button" [class.activa]="pestana() === 'porPublicacion'" (click)="btnPestana('porPublicacion')">Promedio de comentarios por publicación</button>
 </nav>
 
 <section class="grafico" [hidden]="pestana() !== 'publicaciones'">

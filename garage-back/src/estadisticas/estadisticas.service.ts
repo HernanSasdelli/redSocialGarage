@@ -80,17 +80,32 @@ export class EstadisticasService {
     return dias;
   }
 
-
-  async comentariosPorPublicacion(rango: RangoDto) {
-    const comentarios = await this.comentarioModel.find({activo:true, fecha:this.armarRango(rango)})
-      .populate('publicacion', 'titulo');
-    const etiquetas: string[] = [];
+  calcularPromedio(comentarios: Comentario[]) {
+    const publicaciones: string[] = [];
     for (const comentario of comentarios) {
-      const publicacion: any = comentario.publicacion;
-      if (publicacion) {
-        etiquetas.push(publicacion.titulo);
+      const id = comentario.publicacion.toString();
+      if (!publicaciones.includes(id)) {
+        publicaciones.push(id);
       }
     }
-    return this.contarPorEtiqueta(etiquetas);
+    if (publicaciones.length === 0) {
+      return 0;
+    }
+    return Math.round(comentarios.length / publicaciones.length * 10) / 10;
   }
+
+  promedioDelDia(comentarios: Comentario[], etiqueta: string) {
+    const delDia = comentarios.filter(comentario => comentario.fecha.toISOString().slice(0, 10) === etiqueta);
+    return this.calcularPromedio(delDia);
+  }
+
+  async comentariosPorPublicacion(rango: RangoDto) {
+    const comentarios = await this.comentarioModel.find({activo:true, fecha:this.armarRango(rango)});
+    const dias = this.armarDias(rango);
+    for (const dia of dias) {
+      dia.cantidad = this.promedioDelDia(comentarios, dia.etiqueta);
+    }
+    return {dias:dias, promedioTotal:this.calcularPromedio(comentarios)};
+  }
+
 }

@@ -7,6 +7,11 @@ export interface Dato {
   cantidad: number;
 }
 
+export interface Promedio {
+  dias: Dato[];
+  promedioTotal: number;
+}
+
 @Injectable({providedIn:'root'})
 
 export class EstadisticasService {
@@ -22,6 +27,6 @@ export class EstadisticasService {
   }
 
   comentariosPorPublicacion(desde: string, hasta: string) {
-    return this.http.get<Dato[]>(environment.apiUrl + '/estadisticas/comentarios-por-publicacion?desde=' + desde + '&hasta=' + hasta);
+    return this.http.get<Promedio>(environment.apiUrl + '/estadisticas/comentarios-por-publicacion?desde=' + desde + '&hasta=' + hasta);
   }
 }
