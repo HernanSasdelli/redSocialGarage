@@ -20,6 +20,11 @@ export class Login {
   constructor(private router: Router, private auth: Auth) {}
   //Propiedades
   mensajeError = signal('');
+  mostrarClave = signal(false);
+
+  btnMostrarClave() {
+    this.mostrarClave.set(!this.mostrarClave());
+  }
 
   //Formulario de logn
   formLogin = new FormGroup({

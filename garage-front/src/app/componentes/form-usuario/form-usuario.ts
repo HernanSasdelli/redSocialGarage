@@ -29,6 +29,7 @@ export class FormUsuario {
   clave = new FormControl('', { validators: [Validators.required, contrasenaSegura()] });
 
   mensajeError = signal('');
+  mostrarClave = signal(false);
 
   mostrarTipo = input<boolean>(false);
   textoBoton = input<string>('Crear cuenta');
@@ -126,6 +127,12 @@ export class FormUsuario {
         mes = '0' + mes;
       }
       return anio + '-' + mes + '-' + dia;
+    }
+
+
+    
+    btnMostrarClave() {
+      this.mostrarClave.set(!this.mostrarClave());
     }
 
   }

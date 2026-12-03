@@ -36,7 +36,12 @@
 
         <label>
             Contraseña
-            <input type="password" formControlName="clave" />
+            <div class="clave">
+                <input [type]="mostrarClave() ? 'text' : 'password'" formControlName="clave" />
+                <button type="button" class="ojito" (click)="btnMostrarClave()" [title]="mostrarClave() ? 'Ocultar contraseña' : 'Ver contraseña'">
+                    {{ mostrarClave() ? '🙈' : '👁' }}
+                </button>
+            </div>
         </label>
 
         @if (formRegistro.controls.clave.invalid && formRegistro.controls.clave.touched) {
@@ -45,7 +50,7 @@
 
         <label>
             Repetir contraseña
-            <input type="password" formControlName="repetir" />
+            <input [type]="mostrarClave() ? 'text' : 'password'" formControlName="repetir" />
         </label>
         @if (formRegistro.controls.repetir.hasError('contrasenaCoinciden') && formRegistro.controls.repetir.touched) {
         <small class="error">Las contraseñas no coinciden</small>

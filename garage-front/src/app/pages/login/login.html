@@ -20,7 +20,12 @@
 
     <label>
       Contraseña
-      <input type="password" formControlName="clave"/>
+      <div class="clave">
+        <input [type]="mostrarClave() ? 'text' : 'password'" formControlName="clave"/>
+        <button type="button" class="ojito" (click)="btnMostrarClave()" [title]="mostrarClave() ? 'Ocultar contraseña' : 'Ver contraseña'">
+          {{ mostrarClave() ? '🙈' : '👁' }}
+        </button>
+      </div>
     </label>
     @if (formLogin.controls.clave.touched && formLogin.controls.clave.hasError('required'))
     {
