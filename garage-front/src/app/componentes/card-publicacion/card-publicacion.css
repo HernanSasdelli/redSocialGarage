@@ -131,3 +131,8 @@
   font-size: 13px;
   color: #f47f20;
 }
+
+.card-autor a {
+  color: inherit;
+  text-decoration: none;
+}

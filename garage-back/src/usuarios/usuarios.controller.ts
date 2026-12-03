@@ -29,7 +29,8 @@ export class UsuariosController {
 
   @UseGuards(AuthGuard)
   @Get(':id')
-  findOne(@Param('id') id: string) {
+  async findOne(@Param('id') id: string, @Req() pedido: any) {
+    await this.usuariosService.registrarVisita(id, pedido.user.sub);
     return this.usuariosService.findOne(id);
   }
 

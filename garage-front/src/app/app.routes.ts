@@ -19,6 +19,8 @@ import { NuevoUsuario } from './pages/nuevo-usuario/nuevo-usuario';
 import { salidaGuard } from './guards/salida-guard';
 import { Estadisticas } from './pages/estadisticas/estadisticas';
 
+import { PerfilUsuario } from './pages/perfil-usuario/perfil-usuario';
+
 export const routes: Routes = [
      { path:'', component: Cargando},
      { path:'login', component: Login},
@@ -28,6 +30,7 @@ export const routes: Routes = [
           children: [
                { path: 'publicacion/:id', component: VerPublicacion },
                { path: 'perfil', component: Perfil, canDeactivate: [salidaGuard] },
+               { path: 'usuario/:id', component: PerfilUsuario },
                { path: 'publicar', component: CrearPublicacion, canDeactivate: [salidaGuard] },
                { path: 'publicaciones', component: Publicaciones},
                { path: 'notificaciones', component: NoEncontrada },

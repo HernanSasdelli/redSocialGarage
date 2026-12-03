@@ -1,8 +1,10 @@
 <article class="card">
   <header class="card-autor">
-    <img [src]="publicacion().autor.foto | fotoPerfil" alt="Foto" />
+    <a [routerLink]="['/garage/usuario', publicacion().autor._id]">
+      <img [src]="publicacion().autor.foto | fotoPerfil" alt="Foto" />
+    </a>
     <div>
-      <span class="nombre">{{ publicacion().autor.usuario }}</span>
+      <a class="nombre" [routerLink]="['/garage/usuario', publicacion().autor._id]">{{ publicacion().autor.usuario }}</a>
       <small>{{ publicacion().fecha | tiempoRelativo }}</small>
     </div>
     <button class="borrar" *appOcultar="!puedeBorrar()" title="Borrar" (click)="preguntarBorrar()">

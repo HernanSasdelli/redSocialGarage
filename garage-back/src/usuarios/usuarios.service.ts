@@ -30,11 +30,11 @@ export class UsuariosService {
   }
 
   async findAll() {//sin sacar la clave mostraba todo en el back de vercel//ahora tampoco muestra el registro
-    return await this.usuarioModel.find().select('-clave -registroIngresos');
+    return await this.usuarioModel.find().select('-clave -registroIngresos -registroVisitas');
   }
 
   async findOne(id: string) {
-     return await this.usuarioModel.findById(id).select('-clave');
+     return await this.usuarioModel.findById(id).select('-clave -registroIngresos -registroVisitas');
   }
 
 
@@ -95,6 +95,16 @@ export class UsuariosService {
     const lista = usuario.registroIngresos;
     lista.push(new Date());
     await this.usuarioModel.findByIdAndUpdate(id, {registroIngresos:lista});
+  }
+
+  async registrarVisita(id: string, idVisitante: string) {
+    if (id === idVisitante) {
+      return;
+    }
+    const usuario = await this.buscarUsuarioPorId(id);
+    const lista = usuario.registroVisitas;
+    lista.push(new Date());
+    await this.usuarioModel.findByIdAndUpdate(id, {registroVisitas:lista});
   }
 
   async actualizarPerfil(id: string, actualizarPerfilDto: ActualizarPerfilDto) {

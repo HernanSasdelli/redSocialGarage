@@ -8,7 +8,7 @@ import { PublicacionesService } from '../../servicios/publicaciones';
 import { RuedaMeGusta } from '../rueda-me-gusta/rueda-me-gusta';
 import { Ocultar } from '../../directivas/ocultar';
 import { Modal } from '../modal/modal';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { ComentariosService } from '../../servicios/comentarios';
 import { Comentarios } from '../../modelos/publicacion';
 import { TiempoRelativoPipe } from '../../pipes/tiempo-relativo-pipe';
@@ -18,7 +18,7 @@ import { Zoom } from '../../directivas/zoom';
 
 
 @Component({
-  imports: [ RuedaMeGusta, Ocultar, Modal, TiempoRelativoPipe, FotoPerfilPipe, Zoom],
+  imports: [ RuedaMeGusta, Ocultar, Modal, TiempoRelativoPipe, FotoPerfilPipe, Zoom, RouterLink],
   selector: 'app-card-publicacion',
   styleUrl: './card-publicacion.css',
   templateUrl: './card-publicacion.html',

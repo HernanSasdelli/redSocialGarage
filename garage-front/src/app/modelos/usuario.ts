@@ -7,4 +7,7 @@ export interface Usuario {
     foto: string;
     tipo: string;
     habilitado: boolean;
+    descripcion: string;
+    fechaNacimiento: string;
+    numero: number;
 }

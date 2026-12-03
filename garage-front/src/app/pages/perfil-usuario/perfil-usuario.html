@@ -1,0 +1,25 @@
+@if (usuario()) {
+<section class="perfil">
+    <div class="perfil-foto">
+        <img [src]="usuario()!.foto | fotoPerfil" alt="Foto de perfil" />
+    </div>
+    <div class="perfil-datos">
+        <div class="titulo">
+            <h1>{{ usuario()!.nombre }} {{ usuario()!.apellido }}</h1>
+        </div>
+        @if (usuario()!.tipo === 'admin') {
+        <span class="etiqueta">Admin</span>
+        }
+        <p>{{ usuario()!.usuario }}</p>
+        <p>{{ usuario()!.correo }}</p>
+        <p>Nacimiento: {{ usuario()!.fechaNacimiento | date:'dd/MM/yyyy' }}</p>
+        <p>{{ usuario()!.descripcion }}</p>
+    </div>
+</section>
+}
+
+<h2>Últimas publicaciones</h2>
+
+@for (pub of publicaciones(); track pub._id) {
+    <app-card-publicacion [publicacion]="pub" (borrada)="traerPublicaciones()" />
+}
