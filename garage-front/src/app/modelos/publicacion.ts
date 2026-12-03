@@ -27,6 +27,8 @@ export interface Autor
     _id: string;
     usuario: string;
     foto: string;
+    nombre: string;
+    apellido: string;
 }
 
 export interface MeGusta{

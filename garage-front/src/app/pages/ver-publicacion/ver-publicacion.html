@@ -19,7 +19,7 @@
     <article class="comentario">
       <img [src]="comentario.autor.foto | fotoPerfil" alt="Foto" />
       <div class="cuerpo">
-        <span class="nombre">{{ comentario.autor.usuario }}</span>
+                <span class="nombre">{{ comentario.autor.nombre }} {{ comentario.autor.apellido }}</span>
         <small>
           {{ comentario.fecha | date:'dd/MM/yyyy HH:mm' }}
           @if (comentario.modificado) {

@@ -93,8 +93,19 @@
 }
 
 .card-comentarios li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   padding: 4px 0;
   overflow-wrap: anywhere;
+}
+
+.mini {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
 }
 /* tachito */
 .borrar {
