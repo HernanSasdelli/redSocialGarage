@@ -18,16 +18,16 @@
         <div class="doble">
             <input type="text" formControlName="nombre" placeholder="Nombre" />
             <input type="text" formControlName="apellido" placeholder="Apellido" />
+            <input class="numero-chico" type="number" formControlName="numero" min="0" max="99" title="Número" />
         </div>
         @if ((formPerfil.controls.nombre.invalid && formPerfil.controls.nombre.touched) || (formPerfil.controls.apellido.invalid && formPerfil.controls.apellido.touched)) {
         <small class="error">Nombre y apellido son obligatorios</small>
         }
         <textarea formControlName="descripcion" rows="2" placeholder="Descripción"></textarea>
         <span class="contador" [class.poco]="(formPerfil.controls.descripcion.value | restantes:140) < 20">{{ formPerfil.controls.descripcion.value | restantes:140 }} caracteres</span>
-        <label class="numero-piloto">
-            Número
-            <input type="number" formControlName="numero" min="0" max="99" />
-        </label>
+       
+       
+
         @if (formPerfil.controls.numero.invalid && formPerfil.controls.numero.touched) {
         <small class="error">El número va de 0 a 99</small>
         }

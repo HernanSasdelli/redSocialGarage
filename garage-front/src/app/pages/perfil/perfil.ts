@@ -75,7 +75,7 @@ export class Perfil {
 
   btnEditarPerfil() {
     const datos = this.usuario();
-    this.formPerfil.setValue({
+    this.formPerfil.patchValue({ 
       nombre: datos.nombre,
       apellido: datos.apellido,
       descripcion: datos.descripcion,
