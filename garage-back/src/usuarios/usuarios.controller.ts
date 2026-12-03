@@ -9,6 +9,7 @@ import { UseInterceptors, UploadedFile, HttpCode } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { memoryStorage } from 'multer';
 import { ArchivosService } from '../archivos/archivos.service';
+import { Req } from '@nestjs/common';
 
 
 
@@ -40,11 +41,15 @@ export class UsuariosController {
     }
     return this.usuariosService.crearUsuarioDesdeAdmin(createUsuarioDto);
   }
-
-  @UseGuards(AuthGuard, AdminGuard)
-  @Delete(':id')
+/*
   deshabilitarUsuario(@Param('id') id: string) {
     return this.usuariosService.deshabilitarUsuario(id);
+  }*/
+  @UseGuards(AuthGuard, AdminGuard)
+  @Delete(':id')
+  deshabilitarUsuario(@Param('id') id: string, @Req() pedido: any) {
+    const idAdmin = pedido.user.sub;
+    return this.usuariosService.deshabilitarUsuario(id, idAdmin);
   }
 
   @UseGuards(AuthGuard, AdminGuard)

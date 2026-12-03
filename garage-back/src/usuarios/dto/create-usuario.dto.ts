@@ -1,7 +1,7 @@
 import { IsDateString, IsEmail, IsNotEmpty, IsOptional, IsString, Matches } from 'class-validator';
 import { ArchivosModule } from '../../archivos/archivos.module'; 
 
-import { IsIn } from 'class-validator';
+import { IsIn } from 'class-validator';//para validad de una lista, aca si es usuario o admin
 
 export class CreateUsuarioDto {
   @IsString({message:'El nombre tiene que ser texto'})

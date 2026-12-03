@@ -11,6 +11,7 @@ import { LoginDto } from './dto/login.dto';
 
 import { NotFoundException } from '@nestjs/common';
 import { Types } from 'mongoose';
+import { ForbiddenException } from '@nestjs/common';
 
 
 @Injectable()
@@ -73,7 +74,10 @@ export class UsuariosService {
     return usuario;
   }
 
-  async deshabilitarUsuario(id: string) {
+  async deshabilitarUsuario(id: string, idAdmin: string) {
+    if (id === idAdmin) {
+      throw new ForbiddenException('No podés deshabilitarte a vos mismo');
+    }
     await this.buscarUsuarioPorId(id);
     await this.usuarioModel.findByIdAndUpdate(id, {habilitado:false});
     return {mensaje:'Usuario deshabilitado'};
