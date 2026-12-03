@@ -88,3 +88,8 @@
   background: #2e7d32;
   color: white;
 }
+
+.persona a {
+  color: inherit;
+  text-decoration: none;
+}

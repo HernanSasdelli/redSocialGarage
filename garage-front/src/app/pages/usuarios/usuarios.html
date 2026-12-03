@@ -6,9 +6,11 @@
 <section class="lista">
   @for (persona of usuarios(); track persona._id) {
   <div class="persona" [class.deshabilitado]="!persona.habilitado">
-    <img [src]="persona.foto | fotoPerfil" alt="Foto" />
+    <a [routerLink]="['/garage/usuario', persona._id]">
+      <img [src]="persona.foto | fotoPerfil" alt="Foto" />
+    </a>
     <div class="datos">
-      <strong>{{ persona.nombre }} {{ persona.apellido }}</strong>
+      <a [routerLink]="['/garage/usuario', persona._id]"><strong>{{ persona.nombre }} {{ persona.apellido }}</strong></a>
       @if (persona.tipo === 'admin') {
       <span class="etiqueta">Admin</span>
       }
