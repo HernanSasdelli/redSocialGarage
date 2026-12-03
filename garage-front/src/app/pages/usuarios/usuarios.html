@@ -1,8 +1,11 @@
-<h1>Usuarios</h1>
+<div class="encabezado">
+  <h1>Usuarios</h1>
+  <a class="nuevo" routerLink="/garage/usuarios/nuevo" title="Nuevo usuario">+</a>
+</div>
 
 <section class="lista">
   @for (persona of usuarios(); track persona._id) {
-  <div class="fila" [class.deshabilitado]="!persona.habilitado">
+  <div class="persona" [class.deshabilitado]="!persona.habilitado">
     <img [src]="persona.foto | fotoPerfil" alt="Foto" />
     <div class="datos">
       <strong>{{ persona.nombre }} {{ persona.apellido }}</strong>
@@ -21,42 +24,3 @@
   </div>
   }
 </section>
-
-<h2>Nuevo usuario</h2>
-
-<form class="formulario" [formGroup]="formUsuario" (ngSubmit)="btnCrearUsuario()" (input)="limpiarMensajes()">
-  <div class="doble">
-    <label>Nombre <input type="text" formControlName="nombre" /></label>
-    <label>Apellido <input type="text" formControlName="apellido" /></label>
-  </div>
-  <div class="doble">
-    <label>Correo <input type="email" formControlName="correo" /></label>
-    <label>Usuario <input type="text" formControlName="usuario" /></label>
-  </div>
-  <div class="doble">
-    <label>Contraseña <input type="password" formControlName="clave" /></label>
-    <label>Nacimiento <input type="date" formControlName="fechaNacimiento" /></label>
-  </div>
-  @if (formUsuario.controls.clave.invalid && formUsuario.controls.clave.touched) {
-  <small class="error">Mínimo 8 caracteres, una mayúscula y un número</small>
-  }
-  <label>Descripción <textarea formControlName="descripcion" rows="2"></textarea></label>
-  <label>Foto <input type="file" accept="image/*" (change)="elegirFoto($event)" /></label>
-
-  <div class="tipos">
-    <label><input type="radio" formControlName="tipo" value="usuario" /> Usuario</label>
-    <label><input type="radio" formControlName="tipo" value="admin" /> Administrador</label>
-  </div>
-
-  <button type="submit">Crear</button>
-
-  @if (formUsuario.invalid && formUsuario.touched) {
-  <small class="error">Revisá los campos</small>
-  }
-  @if (mensajeError() !== '') {
-  <small appAlerta>{{ mensajeError() }}</small>
-  }
-  @if (mensajeOk() !== '') {
-  <small class="ok">{{ mensajeOk() }}</small>
-  }
-</form>

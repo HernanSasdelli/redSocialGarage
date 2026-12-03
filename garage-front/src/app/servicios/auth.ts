@@ -28,6 +28,7 @@ export class Auth {
         descripcion:descripcion
         });
     }*/
+   /*
    //Registro armado con FormData para Cloudinary
    registro(nombre: string, apellido:string,correo:string , usuario:string,clave:string,fechaNacimiento:string,descripcion:string,
     foto:File|null){
@@ -45,6 +46,12 @@ export class Auth {
         }
         return this.http.post(environment.apiUrl + '/auth/registro', datos)
 
+    } */
+
+        //autrodesrtuccion del resgustro, ahora pasa todo al componente.. y lo reutulizo
+
+    registro(datos: FormData){
+        return this.http.post(environment.apiUrl + '/auth/registro', datos);
     }
 
     /*//capturo el usuario y parceo a texto

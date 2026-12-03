@@ -1,0 +1,21 @@
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tipos {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+}
+
+.tipos label {
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+}
+
+.tipos input {
+  width: auto;
+}

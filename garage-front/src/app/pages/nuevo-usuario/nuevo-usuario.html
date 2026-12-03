@@ -1,0 +1,11 @@
+<a class="volver" routerLink="/garage/usuarios">← Volver</a>
+
+<div class="recuadro" (input)="mensajeError.set('')">
+  <h2>Nuevo usuario</h2>
+
+  <app-form-usuario [mostrarTipo]="true" textoBoton="Crear usuario" (cambioDatos)="recibirDatos($event)" />
+
+  @if (mensajeError() !== '') {
+  <small appAlerta>{{ mensajeError() }}</small>
+  }
+</div>
