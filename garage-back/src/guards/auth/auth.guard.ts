@@ -33,4 +33,11 @@ export class AuthGuard implements CanActivate {
     const token = context.switchToHttp().getRequest().headers['authorization']?.split(' ')[1];
     return token || null;
   }
+
+//UnauthorizedException	401
+
+
+
+
+
 }

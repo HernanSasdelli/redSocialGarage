@@ -47,20 +47,19 @@ export class Publicaciones {
     });  
   }
 
+
+  //si borre la ultima de la pagina vuelvo una para atras
+  recargarDespuesDeBorrar() {
+
+    this.empezarDeNuevo();
+  }
+
   empezarDeNuevo() {
     this.publicaciones.set([]);
     this.offset.set(0);
     this.cargar();
   }
 
-  //si borre la ultima de la pagina vuelvo una para atras
-  recargarDespuesDeBorrar() {
-    /*if (this.publicaciones().length === 1 && this.offset() > 0) {
-      this.offset.set(this.offset() - this.limit);
-    }
-    this.cargar();*/
-    this.empezarDeNuevo();
-  }
 
 
   ordenarPor(orden: string) {
@@ -82,30 +81,5 @@ export class Publicaciones {
     return this.publicaciones().length < this.total();
   }
 
-  /*
-  siguiente() {
-    this.offset.set(this.offset() + this.limit);
-    this.cargar();
-  }
-  anterior() {
-    this.offset.set(this.offset() - this.limit);
-    this.cargar();
-  }
 
-  hayAnterior() {
-    return this.offset() > 0;
-  }
-
-  haySiguiente() {
-    return this.offset() + this.limit < this.total();
-  }
-
-  paginaActual() {
-    return this.offset() / this.limit + 1;
-  }
-
-  totalPaginas() {
-    return Math.ceil(this.total() / this.limit);
-  }
-  */
 }
