@@ -16,3 +16,12 @@
   background: var(--modulo);
   cursor: pointer;
 }
+
+.acceso-rapido {
+  display: flex;
+  gap: 8px;
+}
+
+.acceso-rapido button {
+  flex: 1;
+}

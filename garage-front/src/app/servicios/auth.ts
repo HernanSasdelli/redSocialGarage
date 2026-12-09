@@ -78,8 +78,7 @@ export class Auth {
     }
        
     guardarSesion(respuesta: any) {
-        localStorage.setItem('usuario',
-        JSON.stringify(respuesta.usuario));
+        localStorage.setItem('usuario',JSON.stringify(respuesta.usuario));
         localStorage.setItem('token', respuesta.token);
     }
 

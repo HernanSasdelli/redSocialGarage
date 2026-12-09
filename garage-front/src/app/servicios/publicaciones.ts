@@ -25,7 +25,7 @@ export class PublicacionesService {
     }
     return this.http.post(environment.apiUrl + '/publicaciones', datos);
   }
-  /*
+  /*5372
   traerTodas() {
     return this.http.get<Publicacion[]>(environment.apiUrl + '/publicaciones');
   }*/

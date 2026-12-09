@@ -106,6 +106,7 @@ export class CardPublicacion {
     this.publicacionesService.borrar(id).subscribe(() => {
       this.confirmando.set(false);
       this.borrada.emit();
+      
     });
   }
 

@@ -26,6 +26,10 @@ export class Login {
     this.mostrarClave.set(!this.mostrarClave());
   }
 
+  btnAccesoRapido(correo: string, clave: string) {
+    this.formLogin.setValue({correo:correo, clave:clave});
+  }
+
   //Formulario de logn
   formLogin = new FormGroup({
     correo: new FormControl('',{ validators: [Validators.required, Validators.email]}),

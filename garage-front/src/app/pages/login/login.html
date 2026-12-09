@@ -33,6 +33,12 @@
     }
     <button type="submit">Ingresar</button>
 
+        
+    <div class="acceso-rapido">
+      <button type="button" (click)="btnAccesoRapido('juanperez@prueba.com', 'Garage123')">Usuario</button>
+      <button type="button" (click)="btnAccesoRapido('admincreado@garage.com', 'Garage123')">Admin</button>
+    </div>
+
 
     @if (mensajeError() !== '')
     {
