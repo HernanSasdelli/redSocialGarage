@@ -1,49 +1,28 @@
 import { Routes } from '@angular/router';
-import { Login } from './pages/login/login';
-import { Registro } from './pages/registro/registro';
-
-import { Layout } from './layout/layout';
-import { Perfil } from './pages/perfil/perfil';
-import { CrearPublicacion } from './pages/crear-publicacion/crear-publicacion';
-import { Publicaciones } from './pages/publicaciones/publicaciones';
-import { NoEncontrada } from './pages/no-encontrada/no-encontrada';
 
 import { authGuard } from './guards/auth-guard';
-import { Cargando } from './pages/cargando/cargando';
-import { VerPublicacion } from './pages/ver-publicacion/ver-publicacion';
-import { Usuarios } from './pages/usuarios/usuarios';
 import { adminGuard } from './guards/admin-guard';
-
-import { NuevoUsuario } from './pages/nuevo-usuario/nuevo-usuario';
-
 import { salidaGuard } from './guards/salida-guard';
-import { Estadisticas } from './pages/estadisticas/estadisticas';
-
-import { PerfilUsuario } from './pages/perfil-usuario/perfil-usuario';
 
 export const routes: Routes = [
-     { path:'', component: Cargando},
-     { path:'login', component: Login},
-     { path:'registro', component: Registro, canDeactivate: [salidaGuard]},
-     { path: 'garage', component: Layout,
+     { path: '', loadComponent: () => import('./pages/cargando/cargando').then(m => m.Cargando) },
+     { path: 'login', loadComponent: () => import('./pages/login/login').then(m => m.Login) },
+     { path: 'registro', loadComponent: () => import('./pages/registro/registro').then(m => m.Registro), canDeactivate: [salidaGuard] },
+     { path: 'garage', loadComponent: () => import('./layout/layout').then(m => m.Layout),
           canActivate: [authGuard],
           children: [
-               { path: 'publicacion/:id', component: VerPublicacion },
-               { path: 'perfil', component: Perfil, canDeactivate: [salidaGuard] },
-               { path: 'usuario/:id', component: PerfilUsuario },
-               { path: 'publicar', component: CrearPublicacion, canDeactivate: [salidaGuard] },
-               { path: 'publicaciones', component: Publicaciones},
-               { path: 'notificaciones', component: NoEncontrada },
-               { path: 'actividad', component: NoEncontrada },
-               { path: 'usuarios', component: Usuarios, canActivate: [adminGuard] },
-               { path: 'usuarios/nuevo', component: NuevoUsuario, canActivate: [adminGuard], canDeactivate: [salidaGuard] },
-               { path: 'estadisticas', component: Estadisticas, canActivate: [adminGuard] }
+               { path: 'publicacion/:id', loadComponent: () => import('./pages/ver-publicacion/ver-publicacion').then(m => m.VerPublicacion) },
+               { path: 'perfil', loadComponent: () => import('./pages/perfil/perfil').then(m => m.Perfil), canDeactivate: [salidaGuard] },
+               { path: 'usuario/:id', loadComponent: () => import('./pages/perfil-usuario/perfil-usuario').then(m => m.PerfilUsuario) },
+               { path: 'publicar', loadComponent: () => import('./pages/crear-publicacion/crear-publicacion').then(m => m.CrearPublicacion), canDeactivate: [salidaGuard] },
+               { path: 'publicaciones', loadComponent: () => import('./pages/publicaciones/publicaciones').then(m => m.Publicaciones) },
+               { path: 'notificaciones', loadComponent: () => import('./pages/no-encontrada/no-encontrada').then(m => m.NoEncontrada) },
+               { path: 'actividad', loadComponent: () => import('./pages/no-encontrada/no-encontrada').then(m => m.NoEncontrada) },
+               { path: 'usuarios', loadComponent: () => import('./pages/usuarios/usuarios').then(m => m.Usuarios), canActivate: [adminGuard] },
+               { path: 'usuarios/nuevo', loadComponent: () => import('./pages/nuevo-usuario/nuevo-usuario').then(m => m.NuevoUsuario), canActivate: [adminGuard], canDeactivate: [salidaGuard] },
+               { path: 'estadisticas', loadComponent: () => import('./pages/estadisticas/estadisticas').then(m => m.Estadisticas), canActivate: [adminGuard] }
           ],
      },
-     
 
-
-
-
-     { path: '**' , component: NoEncontrada }
+     { path: '**', loadComponent: () => import('./pages/no-encontrada/no-encontrada').then(m => m.NoEncontrada) }
 ];
