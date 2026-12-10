@@ -1,11 +1,10 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete,UseInterceptors,UploadedFile,UseGuards, Query,Req } from '@nestjs/common';
+import { Controller, Get, Post, Body, Param, Delete,UseInterceptors,UploadedFile,UseGuards, Query,Req } from '@nestjs/common';
 import { PublicacionesService } from './publicaciones.service';
 import { CreatePublicacionDto } from './dto/create-publicacion.dto';
 
 import { ArchivosService } from '../archivos/archivos.service';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { memoryStorage } from 'multer';
-import { MeGustaDto } from './dto/me-gusta.dto';
 
 import { ConsultaPublicacionesDto } from './dto/consulta-publicaciones.dto';
 import { AuthGuard } from '../guards/auth/auth.guard';
@@ -14,11 +13,6 @@ import { AuthGuard } from '../guards/auth/auth.guard';
 export class PublicacionesController {
   constructor(private readonly publicacionesService: PublicacionesService,
      private archivosService: ArchivosService) {}
-/*
-  @Post()
-  create(@Body() createPublicacioneDto: CreatePublicacionDto) {
-    return this.publicacionesService.create(createPublicacioneDto);
-  }*/
 
     //crear publicacion
   @UseGuards(AuthGuard)

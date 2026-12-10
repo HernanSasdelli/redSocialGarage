@@ -85,7 +85,7 @@ export class CrearPublicacion {
     if (error.status === 0) {
       this.mensajeError.set('No se pudo conectar con el servidor');
     } else if (error.status === 413) {
-      this.mensajeError.set('La imagen no puede pesar más de 5 MB');
+      this.mensajeError.set('La imagen no puede pesar más de 4 MB');
     } else if (error.status === 400) {
       this.mensajeError.set(error.error.message.join(', '));
     } else if (error.status === 500) {

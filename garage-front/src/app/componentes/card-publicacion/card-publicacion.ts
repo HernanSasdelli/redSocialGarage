@@ -72,7 +72,7 @@ export class CardPublicacion {
 
   
   tocarMeGusta() {
-    const yo = this.auth.usuarioActual()._id;
+    //const yo = this.auth.usuarioActual()._id;
     const id = this.publicacion()._id;
     if (this.yaDiMeGusta()) {
       this.publicacionesService.sacarMeGusta(id).subscribe(publicacion => this.mostrarMeGusta(publicacion));

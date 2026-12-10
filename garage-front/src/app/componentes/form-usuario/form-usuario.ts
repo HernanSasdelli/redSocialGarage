@@ -52,6 +52,8 @@ export class FormUsuario {
     tipo: new FormControl('usuario')
   });
 
+
+
     //CONSTRUCTOR
     constructor(){
       const anioActual = new Date().getFullYear();

@@ -1,6 +1,5 @@
 import { Injectable,NotFoundException } from '@nestjs/common';
 import { CreatePublicacionDto } from './dto/create-publicacion.dto';
-import { UpdatePublicacionDto } from './dto/update-publicacion.dto';
 import { InjectModel } from '@nestjs/mongoose';
 import { Publicacion } from './entities/publicacion.entity';
 import { Model,Types } from 'mongoose';
@@ -131,16 +130,6 @@ export class PublicacionesService {
   }
   
 
-
-
-
-
-
-
-
-  update(id: number, updatePublicacionDto: UpdatePublicacionDto) {
-    return `This action updates a #${id} publicacione`;
-  }
 
   //dar de baja la publicacion.
   async borrar(id: string, usuario: string, tipo: string) {

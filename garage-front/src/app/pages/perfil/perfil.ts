@@ -13,7 +13,7 @@ import { Alerta } from '../../directivas/alerta';
 import { ScrollInfinito } from '../../directivas/scroll-infinito';
 
 @Component({
-  imports: [CardPublicacion, DatePipe, FotoPerfilPipe, ReactiveFormsModule, RestantesPipe, Alerta],
+  imports: [CardPublicacion, DatePipe, FotoPerfilPipe, ReactiveFormsModule, RestantesPipe, Alerta, ScrollInfinito],
   selector: 'app-perfil',
   styleUrl: './perfil.css',
   templateUrl: './perfil.html',
