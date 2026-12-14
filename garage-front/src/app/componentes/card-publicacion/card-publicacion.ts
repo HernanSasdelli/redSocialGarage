@@ -48,8 +48,8 @@ export class CardPublicacion {
   ngOnInit() {
     this.mostrarMeGusta(this.publicacion());
 
-    //traigo los 2 ultimos comentarios
-    if (this.mostrarComentarios()) {
+    //traigo los 2 ultimos comentarios//y ahora no mando a buscar comentarios si no los tiene..
+    if (this.mostrarComentarios()&& this.publicacion().cantidadComentarios > 0) {
       const id = this.publicacion()._id;
       this.comentariosService.traer(id, 0, 2).subscribe((resultado) => {
         this.comentarios.set(resultado.comentarios);

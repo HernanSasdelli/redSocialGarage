@@ -13,14 +13,7 @@ export interface Publicacion {
     comentarios?: Comentarios[];
 }
 
-export interface Comentarios
-{
-    _id: string;
-    autor: Autor;
-    texto: string;
-    fecha: string;
-    publicacion: string;
-}
+
 
 export interface Autor 
 {
