@@ -79,6 +79,10 @@ export class PublicacionesService {
       return publicacion;
     }
 
+
+    //REEMPLAZO SACAR Y DAR ME GUSYA Y YA NO USAN ESTOS
+    //uso $PUSH e #INC
+/*
   async guardarMeGusta(id: string, lista: { usuario: Types.ObjectId, fecha: Date }[]) {
     await this.publicacionModel.findByIdAndUpdate(id, {
       meGusta:lista,
@@ -86,6 +90,21 @@ export class PublicacionesService {
     });
     return await this.findOne(id);
   }
+  //llega la lista y le saco el me gusta y la devuvelvo 
+  quitarMeGusta(lista: { usuario: Types.ObjectId, fecha: Date }[], usuario: string) {
+    const nueva: { usuario: Types.ObjectId, fecha: Date }[] = [];
+    for (const megusta of lista) {
+      if (megusta.usuario.toString() !== usuario) {
+        nueva.push(megusta);
+      }
+    }
+    return nueva;
+  }*/
+
+
+
+
+
 
   //recibo la lista y me fijo si esta
   yaDioMeGusta(lista: { usuario: Types.ObjectId, fecha: Date }[], usuario: string) {
@@ -97,20 +116,10 @@ export class PublicacionesService {
     return false;
   }
 
-  //llega la lista y le saco el me gusta y la devuvelvo 
-  quitarMeGusta(lista: { usuario: Types.ObjectId, fecha: Date }[], usuario: string) {
-    const nueva: { usuario: Types.ObjectId, fecha: Date }[] = [];
-    for (const megusta of lista) {
-      if (megusta.usuario.toString() !== usuario) {
-        nueva.push(megusta);
-      }
-    }
-    return nueva;
-  }
 
   //sacar y poner me gusta a mongo
 
-
+/*//LOS REEMPLACE CPOR LA MISMA FIRMA PERO ADENTRO USAN $PUSH Y $INC
   //poner
     async darMeGusta(id: string, usuario: string) {
     const publicacion = await this.buscarActiva(id);
@@ -128,7 +137,35 @@ export class PublicacionesService {
     const lista = this.quitarMeGusta(publicacion.meGusta, usuario);
     return await this.guardarMeGusta(id, lista);
   }
-  
+  */
+  async darMeGusta(id: string, usuario: string) {
+    const publicacion = await this.buscarActiva(id);
+    if (this.yaDioMeGusta(publicacion.meGusta, usuario)) {
+      return await this.findOne(id);
+    }
+    await this.publicacionModel.findByIdAndUpdate(id, {
+      $push: { meGusta: { usuario: new Types.ObjectId(usuario), fecha: new Date() } },
+      $inc: { cantidadMeGusta: 1 },
+    });
+    return await this.findOne(id);
+  }
+
+  async sacarMeGusta(id: string, usuario: string) {
+    const publicacion = await this.buscarActiva(id);
+    if (!this.yaDioMeGusta(publicacion.meGusta, usuario)) {
+      return await this.findOne(id);
+    }
+    await this.publicacionModel.findByIdAndUpdate(id, {
+      $pull: { meGusta: { usuario: new Types.ObjectId(usuario) } },
+      $inc: { cantidadMeGusta: -1 },
+    });
+    return await this.findOne(id);
+  }
+
+
+
+
+
 
 
   //dar de baja la publicacion.
