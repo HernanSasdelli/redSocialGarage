@@ -35,7 +35,7 @@ export class PublicacionesService {
 
 
   
-  async buscar(consulta: ConsultaPublicacionesDto) {
+  async buscar(consulta: ConsultaPublicacionesDto, usuario: string) {
 
     //me armo todos los parametros
     const filtro = this.armarFiltro(consulta.autor);
@@ -52,7 +52,8 @@ export class PublicacionesService {
 
     const total = await this.publicacionModel.countDocuments(filtro);
 
-    return {publicaciones:publicaciones, total:total};
+    //a cada una le pego si la tengo guardada
+    return {publicaciones: await this.marcarGuardadas(publicaciones, usuario), total:total};
   }
 
   /*async findAll() {
@@ -63,11 +64,17 @@ export class PublicacionesService {
     .populate('autor','nombre apellido usuario foto');
   }*/
 
-  async findOne(id: string) {
-     return await this.publicacionModel
-    .findById(id)
-    
-    .populate('autor','nombre apellido usuario foto');
+  //si me pasan el usuario (GET :id) le pego si la tiene guardada; si no, la devuelvo como siempre
+  async findOne(id: string, usuario?: string) {
+    const publicacion = await this.publicacionModel
+      .findById(id)
+      .populate('autor','nombre apellido usuario foto');
+
+    if (!usuario || !publicacion) {
+      return publicacion;
+    }
+    const marcadas = await this.marcarGuardadas([publicacion], usuario);
+    return marcadas[0];
   }
 
   async buscarActiva(id: string) {
@@ -193,14 +200,40 @@ export class PublicacionesService {
     return await this.findOne(id);
   }
 
+  
+/*
   async estaGuardada(id: string, usuario: string) {
     const guardado = await this.buscarGuardado(id, usuario);
     return {guardada: guardado !== null};
+  }*/
+
+  //le pego a cada publicacion si este usuario la tiene guardada
+  //toObject: la paso a objeto comun(js) para poder agregarle un campo que no esta en el schema(mongo)
+  async marcarGuardadas(publicaciones: any[], usuario: string) {
+    const marcadas: any[] = [];
+    for (const publicacion of publicaciones) {
+      const objeto = publicacion.toObject();
+      const guardado = await this.buscarGuardado(publicacion._id.toString(), usuario);
+      objeto.guardada = guardado !== null;
+      marcadas.push(objeto);
+    }
+    return marcadas;
   }
 
 
 
-  //mlas guardadas por fecha.
+
+
+
+
+
+
+
+
+
+
+
+  //las guardadas por fecha.
   async traerPubliGuardadas(usuario: string, consulta: ConsultaPublicacionesDto) {
     const filtro = {usuario:usuario, activo:true};
     const pagina = this.consultasService.armarPagina(consulta.offset, consulta.limit);
@@ -215,9 +248,14 @@ export class PublicacionesService {
     const total = await this.guardadoModel.countDocuments(filtro);  
     const publicaciones: any[] = [];
     for (const guardado of guardados) {
-      const publicacion: any = guardado.publicacion;
-      if (publicacion && publicacion.activo) {
-        publicaciones.push(publicacion);
+      const publicaciones: any[] = [];
+      for (const guardado of guardados) {
+        const publicacion: any = guardado.publicacion;
+        if (publicacion && publicacion.activo) {
+          const objeto = publicacion.toObject();
+          objeto.guardada = true;
+          publicaciones.push(objeto);
+        }
       }
     }
     return {publicaciones:publicaciones, total:total};

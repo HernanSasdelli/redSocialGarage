@@ -54,7 +54,9 @@ export class CardPublicacion {
 
   ngOnInit() {
     this.mostrarMeGusta(this.publicacion());
-    this.consultarGuardada();
+   // this.consultarGuardada();
+     //ahora viene con la publiacaion
+    this.guardada.set(this.publicacion().guardada ?? false);
 
     //traigo los 2 ultimos comentarios//y ahora no mando a buscar comentarios si no los tiene..
     if (this.mostrarComentarios()&& this.publicacion().cantidadComentarios > 0) {
@@ -90,13 +92,13 @@ export class CardPublicacion {
   }
 
 
-    //le pregunto al back si la tengo guardada
-  consultarGuardada() {
+    //le pregunto al back si la tengo guardada// no le pregunto mas, viene con la publicacion
+ /* consultarGuardada() {
     const id = this.publicacion()._id;
     this.publicacionesService.estaGuardada(id).subscribe((respuesta) => {
       this.guardada.set(respuesta.guardada);
     });
-  }
+  }*/
 
   //si esta guardada la quito, si no la guardo
   tocarGuardar() {
