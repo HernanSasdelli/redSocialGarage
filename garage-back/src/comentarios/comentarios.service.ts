@@ -20,10 +20,14 @@ export class ComentariosService {
   async create(createComentarioDto: CreateComentarioDto) {
     const nuevo = await this.comentarioModel.create(createComentarioDto);
 
-    //cuento los comentarios activos y lo guardo en la publicacion
-    const cantidad = await this.comentarioModel.countDocuments({publicacion:createComentarioDto.publicacion, activo:true});
-    await this.publicacionModel.findByIdAndUpdate(createComentarioDto.publicacion, {cantidadComentarios:cantidad});
+    //cuento los comentarios activos y lo guardo en la publicacion(ya no)
+    //const cantidad = await this.comentarioModel.countDocuments({publicacion:createComentarioDto.publicacion, activo:true});
+    //await this.publicacionModel.findByIdAndUpdate(createComentarioDto.publicacion, {cantidadComentarios:cantidad});
 
+
+    //sumo 1 al contador de la publicacion.
+    // reemplazo las dos lineas con este que tine el $inc
+    await this.publicacionModel.findByIdAndUpdate(createComentarioDto.publicacion, {$inc: {cantidadComentarios: 1}});
     return await this.comentarioModel
       .findById(nuevo._id)
       .populate('autor','nombre apellido usuario foto');

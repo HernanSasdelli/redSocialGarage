@@ -1,4 +1,4 @@
-import { Injectable,NotFoundException } from '@nestjs/common';
+import { Injectable, NotFoundException, ConflictException } from '@nestjs/common';
 import { CreatePublicacionDto } from './dto/create-publicacion.dto';
 import { InjectModel } from '@nestjs/mongoose';
 import { Publicacion } from './entities/publicacion.entity';
@@ -8,13 +8,15 @@ import { ConsultasService } from '../consultas/consultas.service';
 import { ConsultaPublicacionesDto } from './dto/consulta-publicaciones.dto';
 import {ForbiddenException} from '@nestjs/common/exceptions/forbidden.exception';
 import { Comentario } from '../comentarios/entities/comentario.entity';
+import { Guardado } from './entities/guardado.entity';
 
 @Injectable()
 export class PublicacionesService {
 
   constructor(@InjectModel(Publicacion.name) private publicacionModel: Model<Publicacion>,
    private consultasService: ConsultasService,
-   @InjectModel(Comentario.name) private comentarioModel: Model<Comentario>) {}
+   @InjectModel(Comentario.name) private comentarioModel: Model<Comentario>,
+   @InjectModel(Guardado.name) private guardadoModel: Model<Guardado>) {}
 
 
   async create(createPublicacionDto: CreatePublicacionDto) {
@@ -160,6 +162,65 @@ export class PublicacionesService {
       $inc: { cantidadMeGusta: -1 },
     });
     return await this.findOne(id);
+  }
+
+    //GUARDADOS
+
+  //busco si este usuario tiene guardada esta publicacion (o null)
+  async buscarGuardado(idPublicacion: string, usuario: string) {
+    return await this.guardadoModel.findOne({publicacion:idPublicacion, usuario:usuario, activo:true});
+  }
+
+  async guardarPublicacion(id: string, usuario: string) {
+    await this.buscarActiva(id);
+    const guardado = await this.buscarGuardado(id, usuario);
+    if (guardado) {
+      throw new ConflictException('Ya guardaste esta publicación');
+    }
+    await this.guardadoModel.create({publicacion:id, usuario:usuario});
+    await this.publicacionModel.findByIdAndUpdate(id, {$inc: {cantidadGuardados: 1}});
+    return await this.findOne(id);
+  }
+
+  async quitarDeGuardados(id: string, usuario: string) {
+    await this.buscarActiva(id);
+    const guardado = await this.buscarGuardado(id, usuario);
+    if (!guardado) {
+      throw new NotFoundException('No tenías guardada esta publicación');
+    }
+    await this.guardadoModel.findByIdAndUpdate(guardado._id, {activo:false});
+    await this.publicacionModel.findByIdAndUpdate(id, {$inc: {cantidadGuardados: -1}});
+    return await this.findOne(id);
+  }
+
+  async estaGuardada(id: string, usuario: string) {
+    const guardado = await this.buscarGuardado(id, usuario);
+    return {guardada: guardado !== null};
+  }
+
+
+
+  //mlas guardadas por fecha.
+  async traerPubliGuardadas(usuario: string, consulta: ConsultaPublicacionesDto) {
+    const filtro = {usuario:usuario, activo:true};
+    const pagina = this.consultasService.armarPagina(consulta.offset, consulta.limit);
+
+    const guardados = await this.guardadoModel
+      .find(filtro)
+      .sort({fecha:-1, _id:-1})
+      .skip(pagina.offset)
+      .limit(pagina.limit)
+      .populate({ path: 'publicacion', populate: { path: 'autor', select: 'nombre apellido usuario foto' } });
+
+    const total = await this.guardadoModel.countDocuments(filtro);  
+    const publicaciones: any[] = [];
+    for (const guardado of guardados) {
+      const publicacion: any = guardado.publicacion;
+      if (publicacion && publicacion.activo) {
+        publicaciones.push(publicacion);
+      }
+    }
+    return {publicaciones:publicaciones, total:total};
   }
 
 

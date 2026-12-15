@@ -28,6 +28,8 @@ export class PublicacionesController {
     return this.publicacionesService.create(createPublicacionDto);
   }
 
+  
+
 
   //sumar me gusta
   @UseGuards(AuthGuard)
@@ -44,11 +46,41 @@ export class PublicacionesController {
     return this.publicacionesService.sacarMeGusta(id, usuario);
   }
 
-    ///CRUD DE PUBLICACIONES
+    
   @UseGuards(AuthGuard)
   @Get()
   findAll(@Query() consulta: ConsultaPublicacionesDto) {
     return this.publicacionesService.buscar(consulta);
+  }
+
+
+  //GUARDADOS
+  @UseGuards(AuthGuard)
+  @Get('guardadas')
+  traerPubliGuardadas(@Query() consulta: ConsultaPublicacionesDto, @Req() pedido: any) {
+    const usuario = pedido.user.sub;
+    return this.publicacionesService.traerPubliGuardadas(usuario, consulta);
+  }
+
+  @UseGuards(AuthGuard)
+  @Get(':id/guardada')
+  estaGuardada(@Param('id') id: string, @Req() pedido: any) {
+    const usuario = pedido.user.sub;
+    return this.publicacionesService.estaGuardada(id, usuario);
+  }
+
+  @UseGuards(AuthGuard)
+  @Post(':id/guardar')
+  guardarPublicacion(@Param('id') id: string, @Req() pedido: any) {
+    const usuario = pedido.user.sub;
+    return this.publicacionesService.guardarPublicacion(id, usuario);
+  }
+
+  @UseGuards(AuthGuard)
+  @Post(':id/quitar-guardado')
+  quitarDeGuardados(@Param('id') id: string, @Req() pedido: any) {
+    const usuario = pedido.user.sub;
+    return this.publicacionesService.quitarDeGuardados(id, usuario);
   }
 
   @UseGuards(AuthGuard)
