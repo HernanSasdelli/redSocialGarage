@@ -1,0 +1,17 @@
+<h1>Guardadas</h1>
+
+@for (pub of publicaciones(); track pub._id) {
+  <app-card-publicacion
+    [publicacion]="pub"
+    [desaparecerAlQuitar]="true"
+    (quitadaDeGuardados)="sacarDeLaLista(pub._id)"
+    (borrada)="empezarDeNuevo()" />
+} @empty {
+  <p class="vacio">Todavía no guardaste publicaciones.</p>
+}
+
+<div appScrollInfinito (llegoAlFinal)="cargarMas()"></div>
+
+@if (!hayMas() && publicaciones().length > 0) {
+  <p class="vacio">No hay más guardadas.</p>
+}

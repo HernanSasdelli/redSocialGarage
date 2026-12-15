@@ -147,3 +147,39 @@
   color: inherit;
   text-decoration: none;
 }
+
+
+/* el cartel de guardar va a la derecha, en la punta opuesta al tachito */
+.card-acciones app-cartel-guardar {
+  margin-left: auto;
+}
+
+/* cuando la saco de guardadas: se desvanece, se corre y se cierra el hueco */
+.card.saliendo {
+  overflow: hidden;
+  animation: irse 0.5s ease forwards;
+}
+
+@keyframes irse {
+  0% {
+    opacity: 1;
+    transform: translateX(0);
+    max-height: 800px;
+  }
+  40% {
+    opacity: 0;
+    transform: translateX(40px);
+    max-height: 800px;
+    margin-bottom: 16px;
+    padding-top: 18px;
+    padding-bottom: 14px;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(40px);
+    max-height: 0;
+    margin-bottom: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+}

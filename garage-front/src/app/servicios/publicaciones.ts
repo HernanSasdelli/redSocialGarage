@@ -52,6 +52,27 @@ export class PublicacionesService {
     idPublicacion + '/me-gusta/');
   }
 
+    //guardadas
+  guardarPublicacion(idPublicacion: string) {
+    return this.http.post<Publicacion>(environment.apiUrl + '/publicaciones/' +
+    idPublicacion + '/guardar', {});
+  }
+
+  quitarDeGuardados(idPublicacion: string) {
+    return this.http.post<Publicacion>(environment.apiUrl + '/publicaciones/' +
+    idPublicacion + '/quitar-guardado', {});
+  }
+
+  estaGuardada(idPublicacion: string) {
+    return this.http.get<{ guardada: boolean }>(environment.apiUrl + '/publicaciones/' +
+    idPublicacion + '/guardada');
+  }
+
+  traerPubliGuardadas(offset: number, limit: number) {
+    return this.http.get<Resultado>(environment.apiUrl + '/publicaciones/guardadas?offset=' +
+    offset + '&limit=' + limit);
+  }
+
 
 
   ///Manejo de mis publicaciones

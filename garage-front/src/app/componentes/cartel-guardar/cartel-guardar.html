@@ -1,0 +1,7 @@
+<button type="button" class="cartel" [class.guardada]="guardada()" (click)="tocarCartel()"
+  [title]="guardada() ? 'Quitar de guardadas' : 'Guardar'">
+  <svg viewBox="0 0 24 24">
+    <rect class="cuadro" x="4" y="3" width="16" height="18" rx="3"/>
+    <path class="letra" d="M15 7.5H9.5v9H15M9.5 12H14"/>
+  </svg>
+</button>

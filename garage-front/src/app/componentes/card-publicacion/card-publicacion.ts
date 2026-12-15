@@ -14,11 +14,11 @@ import { Comentarios } from '../../modelos/publicacion';
 import { TiempoRelativoPipe } from '../../pipes/tiempo-relativo-pipe';
 import { FotoPerfilPipe } from '../../pipes/foto-perfil-pipe';
 import { Zoom } from '../../directivas/zoom';
-
+import { CartelGuardar } from '../cartel-guardar/cartel-guardar';
 
 
 @Component({
-  imports: [ RuedaMeGusta, Ocultar, Modal, TiempoRelativoPipe, FotoPerfilPipe, Zoom, RouterLink],
+  imports: [ RuedaMeGusta, Ocultar, Modal, TiempoRelativoPipe, FotoPerfilPipe, Zoom, RouterLink, CartelGuardar],
   selector: 'app-card-publicacion',
   styleUrl: './card-publicacion.css',
   templateUrl: './card-publicacion.html',
@@ -45,8 +45,16 @@ export class CardPublicacion {
   mostrarComentarios = input(true);//en la pagina grande viene en false
   comentarios = signal<Comentarios[]>([]);
 
+
+      //manejo de guardadas
+  guardada = signal(false);
+  saliendo = signal(false);
+  desaparecerAlQuitar = input(false);//en la pagina guardadas viene en true
+  quitadaDeGuardados = output<void>();
+
   ngOnInit() {
     this.mostrarMeGusta(this.publicacion());
+    this.consultarGuardada();
 
     //traigo los 2 ultimos comentarios//y ahora no mando a buscar comentarios si no los tiene..
     if (this.mostrarComentarios()&& this.publicacion().cantidadComentarios > 0) {
@@ -78,6 +86,36 @@ export class CardPublicacion {
       this.publicacionesService.sacarMeGusta(id).subscribe(publicacion => this.mostrarMeGusta(publicacion));
     } else {
       this.publicacionesService.darMeGusta(id).subscribe(publicacion => this.mostrarMeGusta(publicacion));
+    }
+  }
+
+
+    //le pregunto al back si la tengo guardada
+  consultarGuardada() {
+    const id = this.publicacion()._id;
+    this.publicacionesService.estaGuardada(id).subscribe((respuesta) => {
+      this.guardada.set(respuesta.guardada);
+    });
+  }
+
+  //si esta guardada la quito, si no la guardo
+  tocarGuardar() {
+    const id = this.publicacion()._id;
+    if (this.guardada()) {
+      this.publicacionesService.quitarDeGuardados(id).subscribe(() => {
+        this.guardada.set(false);
+        if (this.desaparecerAlQuitar()) {
+          this.saliendo.set(true);
+          //espero que termine la animacion y aviso para que me saquen de la lista
+          setTimeout(() => {
+            this.quitadaDeGuardados.emit();
+          }, 500);
+        }
+      });
+    } else {
+      this.publicacionesService.guardarPublicacion(id).subscribe(() => {
+        this.guardada.set(true);
+      });
     }
   }
 
