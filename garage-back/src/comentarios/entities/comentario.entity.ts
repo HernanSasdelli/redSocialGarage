@@ -23,3 +23,6 @@ export class Comentario {
 }
 
 export const ComentarioSchema = SchemaFactory.createForClass(Comentario);
+
+//indice para buscar los comentarios de una publicacion ya ordenados (sin recorrer toda la coleccion)
+ComentarioSchema.index({ publicacion: 1, fecha: -1, _id: -1 });
