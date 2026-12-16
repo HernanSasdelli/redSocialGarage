@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, Query } from '@nestjs/common';
 import { UsuariosService } from './usuarios.service';
 import { CreateUsuarioDto } from './dto/create-usuario.dto';
 import { UpdateUsuarioDto } from './dto/update-usuario.dto';
@@ -12,6 +12,8 @@ import { ArchivosService } from '../archivos/archivos.service';
 import { Req } from '@nestjs/common';
 import { Put } from '@nestjs/common';
 import { ActualizarPerfilDto } from './dto/actualizar-perfil.dto';
+import { ConsultaUsuariosDto } from './dto/consulta-usuarios.dto';
+
 
 
 @Controller('usuarios')
@@ -25,6 +27,13 @@ export class UsuariosController {
   @Get()
   findAll() {
     return this.usuariosService.findAll();
+  }
+
+  //lista para compartir: cualquier logueado (sin AdminGuard)
+  @UseGuards(AuthGuard)
+  @Get('lista')
+  traerListaParaCompartir(@Query() consulta: ConsultaUsuariosDto) {
+    return this.usuariosService.traerListaParaCompartir(consulta);
   }
 
   @UseGuards(AuthGuard)

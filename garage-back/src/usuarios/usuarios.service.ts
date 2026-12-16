@@ -13,6 +13,8 @@ import { NotFoundException } from '@nestjs/common';
 import { Types } from 'mongoose';
 import { ForbiddenException } from '@nestjs/common';
 import { ActualizarPerfilDto } from './dto/actualizar-perfil.dto';
+import { ConsultasService } from '../consultas/consultas.service';
+import { ConsultaUsuariosDto } from './dto/consulta-usuarios.dto';
 
 
 @Injectable()
@@ -20,7 +22,7 @@ export class UsuariosService {
 
   ///REGISTRO
                                                                                                      
-  constructor(@InjectModel(Usuario.name) private usuarioModel: Model<Usuario>) {}
+  constructor(@InjectModel(Usuario.name) private usuarioModel: Model<Usuario>, private consultasService: ConsultasService) {}
 
   async create(createUsuarioDto: CreateUsuarioDto) {
     
@@ -35,6 +37,23 @@ export class UsuariosService {
 
   async findOne(id: string) {
      return await this.usuarioModel.findById(id).select('-clave -registroIngresos -registroVisitas');
+  }
+
+    //lista para elegir a quien compartir: solo habilitados, con lo minimo para mostrar, de a pagina
+  async traerListaParaCompartir(consulta: ConsultaUsuariosDto) {
+    const filtro = {habilitado:true};
+    const pagina = this.consultasService.armarPagina(consulta.offset, consulta.limit);
+
+    const usuarios = await this.usuarioModel
+      .find(filtro)
+      .select('usuario nombre apellido foto')
+      .sort({usuario:1})
+      .skip(pagina.offset)
+      .limit(pagina.limit);
+
+    const total = await this.usuarioModel.countDocuments(filtro);
+
+    return {usuarios:usuarios, total:total};
   }
 
 
