@@ -277,7 +277,7 @@ export class PublicacionesService {
 
 
 
-  //las guardadas por fecha.
+  //mis guardadas, de a pagina, con la publicacion y su autor
   async traerPubliGuardadas(usuario: string, consulta: ConsultaPublicacionesDto) {
     const filtro = {usuario:usuario, activo:true};
     const pagina = this.consultasService.armarPagina(consulta.offset, consulta.limit);
@@ -289,17 +289,16 @@ export class PublicacionesService {
       .limit(pagina.limit)
       .populate({ path: 'publicacion', populate: { path: 'autor', select: 'nombre apellido usuario foto' } });
 
-    const total = await this.guardadoModel.countDocuments(filtro);  
+    const total = await this.guardadoModel.countDocuments(filtro);
+
+    //me quedo con las publicaciones (si alguna se dio de baja, no la muestro); todas estan guardadas
     const publicaciones: any[] = [];
     for (const guardado of guardados) {
-      const publicaciones: any[] = [];
-      for (const guardado of guardados) {
-        const publicacion: any = guardado.publicacion;
-        if (publicacion && publicacion.activo) {
-          const objeto = publicacion.toObject();
-          objeto.guardada = true;
-          publicaciones.push(objeto);
-        }
+      const publicacion: any = guardado.publicacion;
+      if (publicacion && publicacion.activo) {
+        const objeto = publicacion.toObject();
+        objeto.guardada = true;
+        publicaciones.push(objeto);
       }
     }
     return {publicaciones:publicaciones, total:total};
