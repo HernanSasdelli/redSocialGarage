@@ -36,6 +36,8 @@ export class Publicacion {
   cantidadComentarios: number;
   @Prop({ default: 0 })
   cantidadGuardados: number;
+  @Prop({ default: 0 })
+  cantidadCompartidos: number;
 }
 
 export const PublicacionSchema = SchemaFactory.createForClass(Publicacion);

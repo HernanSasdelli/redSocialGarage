@@ -62,11 +62,11 @@ export class PublicacionesService {
     return this.http.post<Publicacion>(environment.apiUrl + '/publicaciones/' +
     idPublicacion + '/quitar-guardado', {});
   }
-
-  estaGuardada(idPublicacion: string) {
+//ya no chequea, lo confirma en la card en el primer pedido
+  /*estaGuardada(idPublicacion: string) {
     return this.http.get<{ guardada: boolean }>(environment.apiUrl + '/publicaciones/' +
     idPublicacion + '/guardada');
-  }
+  }*/
 
   traerPubliGuardadas(offset: number, limit: number) {
     return this.http.get<Resultado>(environment.apiUrl + '/publicaciones/guardadas?offset=' +

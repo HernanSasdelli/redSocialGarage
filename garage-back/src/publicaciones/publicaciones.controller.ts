@@ -8,6 +8,9 @@ import { memoryStorage } from 'multer';
 
 import { ConsultaPublicacionesDto } from './dto/consulta-publicaciones.dto';
 import { AuthGuard } from '../guards/auth/auth.guard';
+import { CompartirPublicacionDto } from './dto/compartir-publicacion.dto';
+
+
 
 @Controller('publicaciones')
 export class PublicacionesController {
@@ -82,6 +85,21 @@ export class PublicacionesController {
   quitarDeGuardados(@Param('id') id: string, @Req() pedido: any) {
     const usuario = pedido.user.sub;
     return this.publicacionesService.quitarDeGuardados(id, usuario);
+  }
+
+    //COMPARTIDOS
+  @UseGuards(AuthGuard)
+  @Get('compartidas')
+  traerPubliCompartidas(@Query() consulta: ConsultaPublicacionesDto, @Req() pedido: any) {
+    const usuario = pedido.user.sub;
+    return this.publicacionesService.traerPubliCompartidas(usuario, consulta);
+  }
+
+  @UseGuards(AuthGuard)
+  @Post(':id/compartir')
+  compartirPublicacion(@Param('id') id: string, @Body() datos: CompartirPublicacionDto, @Req() pedido: any) {
+    const enviadoPor = pedido.user.sub;
+    return this.publicacionesService.compartirPublicacion(id, enviadoPor, datos.enviadoA);
   }
 
 

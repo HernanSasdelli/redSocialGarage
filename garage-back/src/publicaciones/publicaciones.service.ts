@@ -9,6 +9,7 @@ import { ConsultaPublicacionesDto } from './dto/consulta-publicaciones.dto';
 import {ForbiddenException} from '@nestjs/common/exceptions/forbidden.exception';
 import { Comentario } from '../comentarios/entities/comentario.entity';
 import { Guardado } from './entities/guardado.entity';
+import { Compartido } from './entities/compartido.entity';
 
 @Injectable()
 export class PublicacionesService {
@@ -16,7 +17,8 @@ export class PublicacionesService {
   constructor(@InjectModel(Publicacion.name) private publicacionModel: Model<Publicacion>,
    private consultasService: ConsultasService,
    @InjectModel(Comentario.name) private comentarioModel: Model<Comentario>,
-   @InjectModel(Guardado.name) private guardadoModel: Model<Guardado>) {}
+   @InjectModel(Guardado.name) private guardadoModel: Model<Guardado>,
+   @InjectModel(Compartido.name) private compartidoModel: Model<Compartido>) {}
 
 
   async create(createPublicacionDto: CreatePublicacionDto) {
@@ -200,7 +202,7 @@ export class PublicacionesService {
     return await this.findOne(id);
   }
 
-  
+
 /*
   async estaGuardada(id: string, usuario: string) {
     const guardado = await this.buscarGuardado(id, usuario);
@@ -218,6 +220,48 @@ export class PublicacionesService {
       marcadas.push(objeto);
     }
     return marcadas;
+  }
+
+    //COMPARTIDOS
+
+  //el que comparte sale del token, a quien se la manda viene en el body
+  async compartirPublicacion(id: string, enviadoPor: string, enviadoA: string) {
+    await this.buscarActiva(id);
+    await this.compartidoModel.create({publicacion:id, enviadoPor:enviadoPor, enviadoA:enviadoA});
+    await this.publicacionModel.findByIdAndUpdate(id, {$inc: {cantidadCompartidos: 1}});
+    return await this.findOne(id);
+  }
+
+  //las que me mandaron a mi, de a pagina, con quien me la mando
+  async traerPubliCompartidas(usuario: string, consulta: ConsultaPublicacionesDto) {
+    const filtro = {enviadoA:usuario};
+    const pagina = this.consultasService.armarPagina(consulta.offset, consulta.limit);
+
+    const compartidos = await this.compartidoModel
+      .find(filtro)
+      .sort({fecha:-1, _id:-1})
+      .skip(pagina.offset)
+      .limit(pagina.limit)
+      .populate({ path: 'publicacion', populate: { path: 'autor', select: 'nombre apellido usuario foto' } })
+      .populate('enviadoPor', 'nombre apellido usuario foto');
+
+    const total = await this.compartidoModel.countDocuments(filtro);
+
+    //armo cada renglon: la publicacion (marcada si yo la guarde), quien me la mando y cuando
+    const compartidas: any[] = [];
+    for (const compartido of compartidos) {
+      const publicacion: any = compartido.publicacion;
+      if (publicacion && publicacion.activo) {
+        const marcadas = await this.marcarGuardadas([publicacion], usuario);
+        compartidas.push({
+          _id: compartido._id,
+          publicacion: marcadas[0],
+          enviadoPor: compartido.enviadoPor,
+          fecha: compartido.fecha,
+        });
+      }
+    }
+    return {compartidas:compartidas, total:total};
   }
 
 

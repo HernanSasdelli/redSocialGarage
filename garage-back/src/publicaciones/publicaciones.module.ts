@@ -9,11 +9,13 @@ import { ConsultasModule } from '../consultas/consultas.module';
 import { Comentario, ComentarioSchema } from '../comentarios/entities/comentario.entity';
 
 import { Guardado, GuardadoSchema } from './entities/guardado.entity';
+import { Compartido, CompartidoSchema } from './entities/compartido.entity';
 
 @Module({
   imports: [MongooseModule.forFeature([{ name: Publicacion.name, schema: PublicacionSchema },
   { name: Comentario.name, schema: ComentarioSchema },
-  { name: Guardado.name, schema: GuardadoSchema }, ]),
+  { name: Guardado.name, schema: GuardadoSchema }, 
+  { name: Compartido.name, schema: CompartidoSchema },]),
   
   ArchivosModule, ConsultasModule],
 
