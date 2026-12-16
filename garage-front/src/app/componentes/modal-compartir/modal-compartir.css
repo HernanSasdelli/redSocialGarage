@@ -1,0 +1,94 @@
+.fondo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.ventana {
+  background: #e8f4fc;
+  border-radius: 12px;
+  padding: 24px 28px;
+  max-width: 400px;
+  width: 90%;
+}
+
+.ventana h2 {
+  margin-top: 0;
+  color: #f47f20;
+  text-align: center;
+}
+
+/* la lista no estira el modal: tiene alto fijo y su propia barrita */
+.lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.lista label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 4px;
+  border-bottom: 1px solid #cfe6f5;
+  cursor: pointer;
+}
+
+.lista img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.lista span {
+  display: flex;
+  flex-direction: column;
+}
+
+.lista small {
+  color: #3A4A57;
+}
+
+.contador {
+  text-align: right;
+  font-size: 12px;
+  color: #3A4A57;
+  margin: 6px 0 14px;
+}
+
+.botones {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.ventana button {
+  background: #f47f20;
+  color: #000;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 30px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.ventana button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.ventana button.cancelar {
+  background: transparent;
+  color: #f47f20;
+  border: 2px solid #f47f20;
+}

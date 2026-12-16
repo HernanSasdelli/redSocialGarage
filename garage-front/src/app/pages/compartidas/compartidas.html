@@ -1,0 +1,17 @@
+<h1>Compartidas</h1>
+
+@for (renglon of compartidas(); track renglon._id) {
+  <p class="quien">
+    <img [src]="renglon.enviadoPor.foto | fotoPerfil" alt="Foto" />
+    <span><strong>&#64;{{ renglon.enviadoPor.usuario }}</strong> te compartió esto · {{ renglon.fecha | tiempoRelativo }}</span>
+  </p>
+  <app-card-publicacion [publicacion]="renglon.publicacion" (borrada)="empezarDeNuevo()" />
+} @empty {
+  <p class="vacio">Todavía no te compartieron publicaciones.</p>
+}
+
+<div appScrollInfinito (llegoAlFinal)="cargarMas()"></div>
+
+@if (!hayMas() && compartidas().length > 0) {
+  <p class="vacio">No hay más compartidas.</p>
+}

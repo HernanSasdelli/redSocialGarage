@@ -17,6 +17,7 @@ export const routes: Routes = [
                { path: 'publicar', loadComponent: () => import('./pages/crear-publicacion/crear-publicacion').then(m => m.CrearPublicacion), canDeactivate: [salidaGuard] },
                { path: 'publicaciones', loadComponent: () => import('./pages/publicaciones/publicaciones').then(m => m.Publicaciones) },
                { path: 'guardadas', loadComponent: () => import('./pages/guardadas/guardadas').then(m => m.Guardadas) },
+               { path: 'compartidas', loadComponent: () => import('./pages/compartidas/compartidas').then(m => m.Compartidas) },
                { path: 'notificaciones', loadComponent: () => import('./pages/no-encontrada/no-encontrada').then(m => m.NoEncontrada) },
                { path: 'actividad', loadComponent: () => import('./pages/no-encontrada/no-encontrada').then(m => m.NoEncontrada) },
                { path: 'usuarios', loadComponent: () => import('./pages/usuarios/usuarios').then(m => m.Usuarios), canActivate: [adminGuard] },

@@ -149,9 +149,38 @@
 }
 
 
-/* el cartel de guardar va a la derecha, en la punta opuesta al tachito */
-.card-acciones app-cartel-guardar {
+/* compartir y guardar van a la derecha, en la punta opuesta al tachito */
+.compartir {
   margin-left: auto;
+  display: flex;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.compartir svg {
+  width: 30px;
+  height: 24px;
+}
+
+/* luz de giro: lente ambar con la flecha */
+.compartir .lente {
+  fill: #FFB020;
+  stroke: #C77700;
+  stroke-width: 1.5;
+}
+
+.compartir .flecha {
+  fill: none;
+  stroke: #101820;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.compartir:hover .lente {
+  fill: #FFC94D;
 }
 
 /* cuando la saco de guardadas: se desvanece, se corre y se cierra el hueco */

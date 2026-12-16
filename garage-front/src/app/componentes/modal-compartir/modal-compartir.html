@@ -1,0 +1,27 @@
+<div class="fondo">
+  <div class="ventana">
+    <h2>Compartir con...</h2>
+
+    <ul class="lista" appScrollContenedor (llegoAlFinal)="cargarMas()">
+      @for (usuario of usuarios(); track usuario._id) {
+        <li>
+          <label>
+            <input type="checkbox" [checked]="estaTildado(usuario._id)" (change)="tildar(usuario._id)" />
+            <img [src]="usuario.foto | fotoPerfil" alt="Foto" />
+            <span>
+              <strong>&#64;{{ usuario.usuario }}</strong>
+              <small>{{ usuario.nombre }} {{ usuario.apellido }}</small>
+            </span>
+          </label>
+        </li>
+      }
+    </ul>
+
+    <p class="contador">{{ usuarios().length }} de {{ total() }}</p>
+
+    <div class="botones">
+      <button (click)="tocarCompartir()" [disabled]="tildados().length === 0">Compartir</button>
+      <button class="cancelar" (click)="tocarCerrar()">Cancelar</button>
+    </div>
+  </div>
+</div>

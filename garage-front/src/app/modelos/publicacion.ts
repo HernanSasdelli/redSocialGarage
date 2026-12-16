@@ -45,3 +45,22 @@ export interface ResultadoComentarios {
     comentarios: Comentarios[];
     total: number;
 }
+
+
+
+export interface Compartida {
+    _id: string;
+    publicacion: Publicacion;
+    enviadoPor: Autor;
+    fecha: string;
+}
+
+export interface ResultadoCompartidas {
+    compartidas: Compartida[];
+    total: number;
+}
+
+export interface ResultadoUsuarios {
+    usuarios: Autor[];
+    total: number;
+}

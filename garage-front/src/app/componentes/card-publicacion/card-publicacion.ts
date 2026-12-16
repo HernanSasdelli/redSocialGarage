@@ -15,10 +15,11 @@ import { TiempoRelativoPipe } from '../../pipes/tiempo-relativo-pipe';
 import { FotoPerfilPipe } from '../../pipes/foto-perfil-pipe';
 import { Zoom } from '../../directivas/zoom';
 import { CartelGuardar } from '../cartel-guardar/cartel-guardar';
+import { ModalCompartir } from '../modal-compartir/modal-compartir';
 
 
 @Component({
-  imports: [ RuedaMeGusta, Ocultar, Modal, TiempoRelativoPipe, FotoPerfilPipe, Zoom, RouterLink, CartelGuardar],
+  imports: [ RuedaMeGusta, Ocultar, Modal, TiempoRelativoPipe, FotoPerfilPipe, Zoom, RouterLink, CartelGuardar, ModalCompartir],
   selector: 'app-card-publicacion',
   styleUrl: './card-publicacion.css',
   templateUrl: './card-publicacion.html',
@@ -51,6 +52,11 @@ export class CardPublicacion {
   saliendo = signal(false);
   desaparecerAlQuitar = input(false);//en la pagina guardadas viene en true
   quitadaDeGuardados = output<void>();
+
+
+  //manejo de compartir
+  compartiendo = signal(false);
+
 
   ngOnInit() {
     this.mostrarMeGusta(this.publicacion());
@@ -154,6 +160,34 @@ export class CardPublicacion {
     abrirPubliGrande() {
     const id = this.publicacion()._id;
     this.router.navigate(['/garage/publicacion', id]);
+  }
+
+
+
+
+
+  ///COMPARTIR
+
+    abrirCompartir() {
+    this.compartiendo.set(true);
+  }
+
+  cerrarCompartir() {
+    this.compartiendo.set(false);
+  }
+
+  //un pedido por cada tildado; cuando volvieron todos, cierro el modal
+  compartirConVarios(ids: string[]) {
+    const id = this.publicacion()._id;
+    let faltan = ids.length;
+    for (const enviadoA of ids) {
+      this.publicacionesService.compartirPublicacion(id, enviadoA).subscribe(() => {
+        faltan = faltan - 1;
+        if (faltan === 0) {
+          this.compartiendo.set(false);
+        }
+      });
+    }
   }
 
 }

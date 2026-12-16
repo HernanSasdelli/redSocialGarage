@@ -3,7 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { environment } from '../../environments/environment';
 import { HttpClient } from '@angular/common/http';
 
-import { Publicacion, Resultado } from '../modelos/publicacion';
+import { Publicacion, Resultado, ResultadoCompartidas } from '../modelos/publicacion';
 
 @Injectable({providedIn:'root'})
 
@@ -72,6 +72,18 @@ export class PublicacionesService {
     return this.http.get<Resultado>(environment.apiUrl + '/publicaciones/guardadas?offset=' +
     offset + '&limit=' + limit);
   }
+
+  //compartidas
+  compartirPublicacion(idPublicacion: string, enviadoA: string) {
+    return this.http.post<Publicacion>(environment.apiUrl + '/publicaciones/' +
+    idPublicacion + '/compartir', {enviadoA: enviadoA});
+  }
+
+  traerPubliCompartidas(offset: number, limit: number) {
+    return this.http.get<ResultadoCompartidas>(environment.apiUrl + '/publicaciones/compartidas?offset=' +
+    offset + '&limit=' + limit);
+  }
+
 
 
 

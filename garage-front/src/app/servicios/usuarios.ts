@@ -2,7 +2,7 @@ import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../environments/environment';
 import { Usuario } from '../modelos/usuario';
-
+import { ResultadoUsuarios } from '../modelos/publicacion';
 
 @Injectable({providedIn:'root'})
 
@@ -32,5 +32,10 @@ export class UsuariosService {
 
   actualizarPerfil(datos: FormData) {
     return this.http.put(environment.apiUrl + '/usuarios/perfil', datos);
+  }
+
+  traerListaParaCompartir(offset: number, limit: number) {
+    return this.http.get<ResultadoUsuarios>(environment.apiUrl + '/usuarios/lista?offset=' +
+    offset + '&limit=' + limit);
   }
 }

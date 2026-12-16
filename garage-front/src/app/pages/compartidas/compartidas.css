@@ -1,0 +1,18 @@
+.quien {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px 4px;
+  font-size: 14px;
+}
+
+.quien img {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.vacio {
+  text-align: center;
+}
