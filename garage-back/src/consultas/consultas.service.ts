@@ -22,7 +22,7 @@ export class ConsultasService {
   }
 
   //desde donde y cuantas traer, con valores por defecto
-  *armarPagina(offset?: number, limit?: number) {
+  armarPagina(offset?: number, limit?: number) {
     let desde = 0;
     if (offset !== undefined) {
       desde = offset;
