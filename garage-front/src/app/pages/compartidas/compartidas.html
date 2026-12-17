@@ -2,8 +2,13 @@
 
 @for (renglon of compartidas(); track renglon._id) {
   <p class="quien">
-    <img [src]="renglon.enviadoPor.foto | fotoPerfil" alt="Foto" />
-    <span><strong>&#64;{{ renglon.enviadoPor.usuario }}</strong> te compartió esto · {{ renglon.fecha | tiempoRelativo }}</span>
+    <a [routerLink]="['/garage/usuario', renglon.enviadoPor._id]">
+      <img [src]="renglon.enviadoPor.foto | fotoPerfil" alt="Foto" />
+    </a>
+    <span>
+      <a [routerLink]="['/garage/usuario', renglon.enviadoPor._id]"><strong>&#64;{{ renglon.enviadoPor.usuario }}</strong></a>
+      te compartió esto · {{ renglon.fecha | tiempoRelativo }}
+    </span>
   </p>
   <app-card-publicacion [publicacion]="renglon.publicacion" (borrada)="empezarDeNuevo()" />
 } @empty {

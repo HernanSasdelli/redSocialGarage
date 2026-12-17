@@ -16,3 +16,14 @@
 .vacio {
   text-align: center;
 }
+
+/* el @usuario y la foto llevan al perfil, sin subrayado ni color de link */
+.quien a {
+  display: flex;
+  color: inherit;
+  text-decoration: none;
+}
+
+.quien span a {
+  display: inline;
+}

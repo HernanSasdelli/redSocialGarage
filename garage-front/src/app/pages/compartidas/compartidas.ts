@@ -5,9 +5,10 @@ import { PublicacionesService } from '../../servicios/publicaciones';
 import { ScrollInfinito } from '../../directivas/scroll-infinito';
 import { FotoPerfilPipe } from '../../pipes/foto-perfil-pipe';
 import { TiempoRelativoPipe } from '../../pipes/tiempo-relativo-pipe';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [CardPublicacion, ScrollInfinito, FotoPerfilPipe, TiempoRelativoPipe],
+  imports: [CardPublicacion, ScrollInfinito, FotoPerfilPipe, TiempoRelativoPipe, RouterLink],
   selector: 'app-compartidas',
   styleUrl: './compartidas.css',
   templateUrl: './compartidas.html',
