@@ -8,6 +8,8 @@ export interface Publicacion {
     meGusta: MeGusta[];
     cantidadMeGusta: number;
     cantidadComentarios: number;
+    cantidadGuardados: number;
+    cantidadCompartidos: number;
     comentarios?: Comentarios[];
     guardada?: boolean;
 }

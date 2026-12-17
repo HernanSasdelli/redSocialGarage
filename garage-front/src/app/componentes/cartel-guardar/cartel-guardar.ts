@@ -8,6 +8,7 @@ import { Component, input, output } from '@angular/core';
 })
 export class CartelGuardar {
   guardada = input<boolean>(false);
+  cantidad = input(0);
 
   tocar = output<void>();
 

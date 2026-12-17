@@ -109,12 +109,16 @@
 }
 /* tachito */
 .borrar {
-  margin-left: auto;
   background: none;
   border: none;
   padding: 6px;
   border-radius: 8px;
   cursor: pointer;
+}
+
+/* el cartel de guardar va arriba a la derecha; si esta el tachito, queda a su izquierda */
+.card-autor app-cartel-guardar {
+  margin-left: auto;
 }
 
 .borrar svg {
@@ -150,12 +154,19 @@
 
 
 /* compartir y guardar van a la derecha, en la punta opuesta al tachito */
+/* compartir va abajo a la derecha */
 .compartir {
   margin-left: auto;
   display: flex;
+  align-items: center;
+  gap: 6px;
   background: none;
   border: none;
   padding: 0;
+  font: inherit;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--texto);
   cursor: pointer;
 }
 

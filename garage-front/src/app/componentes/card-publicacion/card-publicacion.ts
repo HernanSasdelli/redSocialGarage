@@ -52,17 +52,19 @@ export class CardPublicacion {
   saliendo = signal(false);
   desaparecerAlQuitar = input(false);//en la pagina guardadas viene en true
   quitadaDeGuardados = output<void>();
-
+  cantidadGuardados = signal(0);
 
   //manejo de compartir
   compartiendo = signal(false);
-
+  cantidadCompartidos = signal(0);
 
   ngOnInit() {
     this.mostrarMeGusta(this.publicacion());
    // this.consultarGuardada();
      //ahora viene con la publiacaion
     this.guardada.set(this.publicacion().guardada ?? false);
+    this.cantidadGuardados.set(this.publicacion().cantidadGuardados ?? 0);
+    this.cantidadCompartidos.set(this.publicacion().cantidadCompartidos ?? 0);
 
     //traigo los 2 ultimos comentarios//y ahora no mando a buscar comentarios si no los tiene..
     if (this.mostrarComentarios()&& this.publicacion().cantidadComentarios > 0) {
@@ -106,12 +108,13 @@ export class CardPublicacion {
     });
   }*/
 
-  //si esta guardada la quito, si no la guardo
+  //si esta guardada la quito, si no la guardo; el numero lo tomo de lo que devuelve el back
   tocarGuardar() {
     const id = this.publicacion()._id;
     if (this.guardada()) {
-      this.publicacionesService.quitarDeGuardados(id).subscribe(() => {
+      this.publicacionesService.quitarDeGuardados(id).subscribe((publicacion) => {
         this.guardada.set(false);
+        this.cantidadGuardados.set(publicacion.cantidadGuardados);
         if (this.desaparecerAlQuitar()) {
           this.saliendo.set(true);
           //espero que termine la animacion y aviso para que me saquen de la lista
@@ -121,8 +124,9 @@ export class CardPublicacion {
         }
       });
     } else {
-      this.publicacionesService.guardarPublicacion(id).subscribe(() => {
+      this.publicacionesService.guardarPublicacion(id).subscribe((publicacion) => {
         this.guardada.set(true);
+        this.cantidadGuardados.set(publicacion.cantidadGuardados);
       });
     }
   }
@@ -181,7 +185,8 @@ export class CardPublicacion {
     const id = this.publicacion()._id;
     let faltan = ids.length;
     for (const enviadoA of ids) {
-      this.publicacionesService.compartirPublicacion(id, enviadoA).subscribe(() => {
+      this.publicacionesService.compartirPublicacion(id, enviadoA).subscribe((publicacion) => {
+        this.cantidadCompartidos.set(publicacion.cantidadCompartidos);
         faltan = faltan - 1;
         if (faltan === 0) {
           this.compartiendo.set(false);
