@@ -1,9 +1,6 @@
 <h1>Publicaciones</h1>
 
-<div class="ordenar">
-  <button type="button" [class.activo]="orden() === 'fecha'" (click)="ordenarPor('fecha')">Más recientes</button>
-  <button type="button" [class.activo]="orden() === 'meGusta'" (click)="ordenarPor('meGusta')">Más me gusta</button>
-</div>
+<app-ordenar [orden]="orden()" (cambio)="ordenarPor($event)" />
 
 @for (pub of publicaciones(); track pub._id) {
   <app-card-publicacion [publicacion]="pub" (borrada)="recargarDespuesDeBorrar()" />

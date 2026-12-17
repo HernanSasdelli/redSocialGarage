@@ -4,8 +4,10 @@ import { Publicacion } from '../../modelos/publicacion';
 import { PublicacionesService } from '../../servicios/publicaciones';
 import { ScrollInfinito } from '../../directivas/scroll-infinito';
 
+import { Ordenar } from '../../componentes/ordenar/ordenar';
+
 @Component({
-  imports: [CardPublicacion, ScrollInfinito],
+  imports: [CardPublicacion, ScrollInfinito, Ordenar],
   selector: 'app-publicaciones',
   styleUrl: './publicaciones.css',
   templateUrl: './publicaciones.html',

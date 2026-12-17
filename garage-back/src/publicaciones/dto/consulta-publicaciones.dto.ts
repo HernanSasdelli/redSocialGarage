@@ -3,7 +3,7 @@ import { Type } from 'class-transformer';
 
 export class ConsultaPublicacionesDto {
   @IsOptional()
-  @IsIn(['fecha', 'meGusta'], {message:'El orden tiene que ser fecha o meGusta'})
+    @IsIn(['fecha', 'meGusta', 'guardados', 'compartidos'], {message:'El orden tiene que ser fecha, me gusta, guardados o compartidos'})
   orden?: string;
 
   @IsOptional()

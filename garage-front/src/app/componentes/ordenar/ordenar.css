@@ -1,0 +1,21 @@
+.ordenar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.ordenar button {
+  background: var(--modulo);
+  border: 1px solid var(--lateral);
+  border-radius: 20px;
+  padding: 8px 16px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.ordenar button.activo {
+  background: var(--acento);
+  border-color: var(--acento);
+  font-weight: 700;
+}

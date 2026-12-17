@@ -10,11 +10,19 @@ export class ConsultasService {
     if (orden === 'meGusta') {
       resultado = {cantidadMeGusta:-1, fecha:-1, _id:-1};
     }
+
+    //agrego  x los dos nuevos
+    if (orden === 'guardados') {
+      resultado = {cantidadGuardados:-1, fecha:-1, _id:-1};
+    }
+    if (orden === 'compartidos') {
+      resultado = {cantidadCompartidos:-1, fecha:-1, _id:-1};
+    }
     return resultado;
   }
 
   //desde donde y cuantas traer, con valores por defecto
-  armarPagina(offset?: number, limit?: number) {
+  *armarPagina(offset?: number, limit?: number) {
     let desde = 0;
     if (offset !== undefined) {
       desde = offset;

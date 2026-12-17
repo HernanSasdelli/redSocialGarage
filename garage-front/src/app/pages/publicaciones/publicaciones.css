@@ -9,7 +9,9 @@
   margin-bottom: 16px;
 }
 
-.ordenar {
+/* se reemplazo por el modulo nuevo de ordenar"
+
+/*.ordenar {
   display: flex;
   gap: 8px;
   margin-bottom: 16px;
@@ -28,7 +30,7 @@
   background: var(--acento);
   border-color: var(--acento);
   font-weight: 700;
-}
+}*/
 
 .paginado {
   display: flex;
